@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>FayeNeel Hub</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: {
+              900: '#0B132B',
+              800: '#1C2541',
+              700: '#2A3A5E'
+            },
+            gold: {
+              100: '#FFF6D6',
+              300: '#FFDF7A',
+              400: '#FFD15C',
+              500: '#F5B041',
+              600: '#D4AC0D'
+            },
+            blush: {
+              100: '#FCE7F3',
+              200: '#FBCFE8',
+              300: '#F9A8D4',
+              400: '#F472B6',
+              500: '#EC4899'
+            },
+            terracotta: '#D97A5B',
+            roseclay: '#E0A99E',
+            oak: '#5D4037'
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            handwritten: ['Caveat', 'cursive']
+          },
+          animation: {
+            'float-slow': 'float 4.5s ease-in-out infinite',
+            'smoke': 'riseSmoke 5.5s ease-in-out infinite',
+            'twinkle': 'twinkleFairy 2.2s ease-in-out infinite alternate',
+            'sway': 'swayBasket 3.5s ease-in-out infinite alternate',
+            'bounce-gentle': 'bounceGentle 3s ease-in-out infinite',
+            'heartbeat': 'heartBeat 1.8s ease-in-out infinite'
+          },
+          keyframes: {
+            heartBeat: {
+              '0%, 100%': { transform: 'scale(1)' },
+              '14%': { transform: 'scale(1.18)' },
+              '28%': { transform: 'scale(1)' },
+              '42%': { transform: 'scale(1.14)' },
+              '70%': { transform: 'scale(1)' }
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-6px)' }
+            },
+            bounceGentle: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-4px)' }
+            },
+            riseSmoke: {
+              '0%': { transform: 'translateY(0px) scale(0.9)', opacity: '0.45' },
+              '50%': { transform: 'translateY(-18px) scale(1.35)', opacity: '0.22' },
+              '100%': { transform: 'translateY(-38px) scale(1.85)', opacity: '0' }
+            },
+            twinkleFairy: {
+              '0%': { opacity: '0.25', transform: 'scale(0.85)' },
+              '100%': { opacity: '1', transform: 'scale(1.25)' }
+            },
+            swayBasket: {
+              '0%': { transform: 'rotate(-5deg)' },
+              '100%': { transform: 'rotate(5deg)' }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #0B132B;
+      background-image:
+        radial-gradient(circle at 50% 22%, rgba(244, 114, 182, 0.2) 0%, transparent 55%),
+        radial-gradient(circle at 20% 35%, rgba(255, 209, 92, 0.14) 0%, transparent 50%),
+        radial-gradient(circle at 85% 75%, rgba(249, 168, 212, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 10% 85%, rgba(42, 58, 94, 0.45) 0%, transparent 50%);
+      background-attachment: fixed;
+      transition: background-image 0.6s ease;
+    }
+
+    body.anniv-active {
+      background-image:
+        radial-gradient(circle at 50% 18%, var(--anniv-glow-1, rgba(255, 209, 92, 0.34)) 0%, transparent 58%),
+        radial-gradient(circle at 18% 32%, var(--anniv-glow-2, rgba(244, 114, 182, 0.32)) 0%, transparent 52%),
+        radial-gradient(circle at 84% 72%, var(--anniv-glow-3, rgba(255, 223, 122, 0.26)) 0%, transparent 54%),
+        radial-gradient(circle at 50% 95%, rgba(190, 24, 93, 0.22) 0%, transparent 55%);
+    }
+
+    body.anniv-tier-standard {
+      --anniv-glow-1: rgba(244, 114, 182, 0.34);
+      --anniv-glow-2: rgba(255, 209, 92, 0.28);
+      --anniv-glow-3: rgba(251, 207, 232, 0.24);
+    }
+
+    body.anniv-tier-halfyear {
+      --anniv-glow-1: rgba(255, 209, 92, 0.4);
+      --anniv-glow-2: rgba(225, 29, 72, 0.32);
+      --anniv-glow-3: rgba(244, 114, 182, 0.28);
+    }
+
+    body.anniv-tier-yearly {
+      --anniv-glow-1: rgba(255, 223, 122, 0.46);
+      --anniv-glow-2: rgba(244, 114, 182, 0.36);
+      --anniv-glow-3: rgba(192, 132, 252, 0.26);
+    }
+
+    svg .svg-center {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    svg .svg-top-center {
+      transform-box: fill-box;
+      transform-origin: top center;
+    }
+
+    .smoke-delay-1 { animation-delay: 1.8s; }
+    .smoke-delay-2 { animation-delay: 3.6s; }
+    .twinkle-delay-1 { animation-delay: 0.6s; }
+    .twinkle-delay-2 { animation-delay: 1.2s; }
+    .twinkle-delay-3 { animation-delay: 1.8s; }
+
+    .page-view {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .page-view.view-hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .page-view.view-active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #toast-notice {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #toast-notice.toast-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 16px);
+    }
+    #toast-notice.toast-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .house-trigger:hover svg,
+    .house-trigger:focus-visible svg {
+      filter: drop-shadow(0 14px 44px rgba(244, 114, 182, 0.38)) drop-shadow(0 0 22px rgba(255, 223, 122, 0.28));
+    }
+
+    body.anniv-active .house-trigger svg {
+      filter: drop-shadow(0 14px 48px rgba(255, 209, 92, 0.35)) drop-shadow(0 0 28px rgba(244, 114, 182, 0.42));
+    }
+
+    #mailbox-trigger {
+      cursor: pointer;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+    #mailbox-trigger:hover,
+    #mailbox-trigger:focus-visible {
+      filter: drop-shadow(0 0 14px rgba(255, 223, 122, 0.65)) drop-shadow(0 0 20px rgba(244, 114, 182, 0.45));
+    }
+
+    #celebration-particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 20;
+      display: none;
+    }
+    body.anniv-active #celebration-particles {
+      display: block;
+    }
+
+    .celebration-piece {
+      position: absolute;
+      top: -24px;
+      animation: fallConfetti var(--dur, 7s) linear var(--delay, 0s) infinite;
+      opacity: 0.9;
+      filter: drop-shadow(0 0 6px rgba(255, 223, 122, 0.45));
+    }
+
+    @keyframes fallConfetti {
+      0% {
+        transform: translate3d(0, -24px, 0) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.95;
+      }
+      88% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(var(--spin, 360deg));
+        opacity: 0;
+      }
+    }
+
+    @keyframes bannerShine {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .anniv-border {
+      background-size: 220% 220%;
+      animation: bannerShine 5s ease infinite;
+    }
+  </style>
+</head>
+<body class="min-h-[100dvh] text-gold-100 font-sans flex flex-col justify-between overflow-x-hidden selection:bg-blush-400 selection:text-night-900 px-3 sm:px-6">
+
+  <!-- Celebration Particle Layer (surprise activation on every 30th day) -->
+  <div id="celebration-particles" aria-hidden="true"></div>
+
+  <!-- Header Section -->
+  <header class="pt-6 pb-2 sm:pt-8 sm:pb-3 text-center relative z-10">
+    <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gold-300 drop-shadow-[0_2px_14px_rgba(244,114,182,0.4)] leading-tight">
+      FayeNeel Hub
+    </h1>
+    <p class="font-handwritten text-xl sm:text-2xl md:text-3xl text-blush-300 mt-0.5 tracking-wide">
+      a cozy shelter for our favorite moments
+    </p>
+    <div class="w-28 h-1 bg-gradient-to-r from-transparent via-gold-300 via-50% to-blush-400 mx-auto mt-2.5 rounded-full opacity-80"></div>
+
+    <!-- Surprise 30-Day Anniversary Banner -->
+    <div id="anniversary-banner" class="hidden mt-3.5 max-w-xl mx-auto px-2">
+      <div class="p-[1.5px] rounded-2xl bg-gradient-to-r from-gold-300 via-blush-400 to-gold-300 anniv-border shadow-[0_0_30px_rgba(255,209,92,0.35)]">
+        <div class="bg-night-900/90 backdrop-blur-md rounded-2xl px-4 py-2.5 flex flex-col sm:flex-row items-center justify-center gap-1.5 sm:gap-3">
+          <span id="anniv-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-400/20 border border-gold-300/60 text-gold-300 text-xs font-bold tracking-wide">
+            🎉 1st 30-Day Anniversary
+          </span>
+          <span id="anniv-subtitle" class="font-handwritten text-lg sm:text-xl text-blush-200">
+            Celebrating 30 days of Faye &amp; Neel
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Layout -->
+  <main class="flex-1 max-w-4xl w-full mx-auto py-2 sm:py-4 flex flex-col items-center justify-center relative">
+
+    <!-- VIEW 1: HOME VIEW -->
+    <div id="home-view" class="page-view view-active relative w-full max-w-3xl flex-col items-center justify-center">
+
+      <section class="w-full flex flex-col items-center gap-2.5 mb-4 sm:mb-5 px-2 relative z-10" aria-label="Relationship Day Counter">
+        <div id="counter-ring" class="p-[1.5px] rounded-full bg-gradient-to-r from-blush-400/70 via-gold-300/70 to-blush-400/70 shadow-[0_0_28px_rgba(244,114,182,0.28)] max-w-full transition-all duration-500">
+          <div class="bg-night-800/85 backdrop-blur-md rounded-full px-5 py-2.5 sm:px-7 sm:py-3 flex flex-col sm:flex-row items-center gap-1.5 sm:gap-4">
+            <div class="flex items-center gap-2.5">
+              <span class="inline-block animate-heartbeat text-blush-400 text-lg leading-none" aria-hidden="true">♥</span>
+              <div class="flex items-baseline gap-1.5">
+                <span id="days-count" class="font-serif text-2xl sm:text-3xl font-extrabold text-gold-300 tabular-nums leading-none">0</span>
+                <span id="days-unit" class="text-xs sm:text-sm uppercase tracking-[0.14em] text-blush-200 font-bold">Days</span>
+                <span id="counter-label" class="text-xs sm:text-sm uppercase tracking-[0.14em] text-gold-100/85 font-semibold">Together</span>
+              </div>
+            </div>
+            <div class="hidden sm:block w-px h-5 bg-blush-400/35" aria-hidden="true"></div>
+            <div class="flex items-center gap-2 text-[11px] sm:text-xs text-blush-200/85 font-medium tabular-nums">
+              <span class="text-gold-300/90 font-semibold">
+                <span id="hours-count">00</span>h <span id="minutes-count">00</span>m <span id="seconds-count">00</span>s
+              </span>
+              <span class="text-blush-400/60" aria-hidden="true">•</span>
+              <span>Since <span class="text-blush-300 font-semibold">Nov 24, 2026</span></span>
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="showView('about-view')"
+          aria-label="Open About Us page"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-night-800/80 hover:bg-night-700/90 active:scale-95 backdrop-blur-md border border-blush-400/40 hover:border-gold-300/65 text-blush-200 hover:text-gold-100 text-xs font-semibold shadow-[0_4px_16px_rgba(244,114,182,0.16)] transition-all cursor-pointer"
+        >
+          <span class="text-gold-300 text-xs leading-none" aria-hidden="true">✦</span>
+          <span>About Us</span>
+        </button>
+      </section>
+
+      <!-- HOUSE + MAILBOX SVG SCENE -->
+      <div class="relative w-full max-w-[740px] animate-float-slow">
+        <div class="w-full block select-none rounded-3xl transition-transform duration-300">
+          <svg viewBox="0 0 830 480" class="w-full h-auto block transition-all duration-300 drop-shadow-[0_12px_40px_rgba(244,114,182,0.18)]" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrated cozy FayeNeel Hub house at night with a hugging couple on the baranda porch and an interactive mailbox beside the house">
+            <defs>
+              <radialGradient id="nightMoonGlow" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#F9A8D4" stop-opacity="0.32"/>
+                <stop offset="45%" stop-color="#FFE899" stop-opacity="0.18"/>
+                <stop offset="100%" stop-color="#0B132B" stop-opacity="0"/>
+              </radialGradient>
+
+              <linearGradient id="windowLightRay" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#FFDF7A" stop-opacity="0.75"/>
+                <stop offset="100%" stop-color="#F9A8D4" stop-opacity="0.06"/>
+              </linearGradient>
+
+              <linearGradient id="roofShade" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#4A2530"/>
+                <stop offset="50%" stop-color="#2C141E"/>
+                <stop offset="100%" stop-color="#14080D"/>
+              </linearGradient>
+
+              <linearGradient id="barandaNightWood" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#4A2E16"/>
+                <stop offset="50%" stop-color="#654321"/>
+                <stop offset="100%" stop-color="#2C1A0C"/>
+              </linearGradient>
+
+              <filter id="bubbleGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#F472B6" flood-opacity="0.3"/>
+              </filter>
+            </defs>
+
+            <circle cx="375" cy="230" r="230" fill="url(#nightMoonGlow)" />
+
+            <circle cx="95" cy="70" r="2.5" fill="#FCE7F3" class="svg-center animate-twinkle"/>
+            <circle cx="145" cy="115" r="2" fill="#FFDF7A" class="svg-center animate-twinkle twinkle-delay-1"/>
+            <circle cx="635" cy="80" r="2.5" fill="#F9A8D4" class="svg-center animate-twinkle twinkle-delay-2"/>
+            <circle cx="590" cy="128" r="1.8" fill="#FFF6D6" class="svg-center animate-twinkle twinkle-delay-3"/>
+            <circle cx="68" cy="215" r="2" fill="#F9A8D4" class="svg-center animate-twinkle twinkle-delay-1"/>
+            <circle cx="682" cy="205" r="2.2" fill="#FFDF7A" class="svg-center animate-twinkle"/>
+            <circle cx="110" cy="340" r="1.8" fill="#FCE7F3" class="svg-center animate-twinkle twinkle-delay-2"/>
+            <circle cx="765" cy="260" r="2.2" fill="#FFD15C" class="svg-center animate-twinkle twinkle-delay-3"/>
+
+            <!-- CLICKABLE HOUSE GROUP -->
+            <g
+              id="enter-house-btn"
+              role="button"
+              tabindex="0"
+              onclick="showView('interior-view')"
+              onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showView('interior-view'); }"
+              aria-label="Tap the house to enter FayeNeel Hub"
+              class="house-trigger cursor-pointer focus:outline-none"
+            >
+              <g transform="translate(306, 54)">
+                <circle cx="0" cy="0" r="7" fill="#FBCFE8" opacity="0.32" class="svg-center animate-smoke"/>
+                <circle cx="4" cy="-4" r="6" fill="#FFDF7A" opacity="0.24" class="svg-center animate-smoke smoke-delay-1"/>
+                <circle cx="-4" cy="-8" r="5" fill="#F9A8D4" opacity="0.22" class="svg-center animate-smoke smoke-delay-2"/>
+              </g>
+
+              <rect x="285" y="65" width="42" height="85" fill="#3B2028" rx="3"/>
+              <rect x="285" y="65" width="12" height="85" fill="#241218" opacity="0.6"/>
+              <rect x="279" y="57" width="54" height="14" fill="#241218" rx="3"/>
+
+              <path d="M 135 210 L 375 45 L 615 210 Z" fill="url(#roofShade)" stroke="#14080D" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M 375 45 L 615 210 L 605 215 L 375 55 Z" fill="#0B132B" opacity="0.45"/>
+              <path d="M 145 205 L 375 58 L 605 205" fill="none" stroke="#F9A8D4" stroke-width="1.5" opacity="0.55"/>
+
+              <!-- Surprise 30-Day Anniversary Roof Bunting -->
+              <g id="svg-anniv-bunting" style="display: none;">
+                <path d="M 162 194 Q 268 134 375 70 Q 482 134 588 194" fill="none" stroke="#FFDF7A" stroke-width="2" opacity="0.9"/>
+                <polygon points="188,176 200,192 206,166" fill="#F472B6"/>
+                <polygon points="228,152 241,169 247,142" fill="#FFDF7A"/>
+                <polygon points="270,127 284,144 290,117" fill="#FBCFE8"/>
+                <polygon points="315,101 329,119 335,91" fill="#FFD15C"/>
+                <polygon points="362,76 375,96 388,76" fill="#F472B6"/>
+                <polygon points="415,91 421,119 435,101" fill="#FFD15C"/>
+                <polygon points="460,117 466,144 480,127" fill="#FBCFE8"/>
+                <polygon points="503,142 509,169 522,152" fill="#FFDF7A"/>
+                <polygon points="544,166 550,192 562,176" fill="#F472B6"/>
+              </g>
+
+              <path d="M 145 205 Q 260 130 375 55 Q 490 130 605 205" fill="none" stroke="#523218" stroke-width="2" stroke-dasharray="3,3"/>
+              <circle cx="175" cy="180" r="4" fill="#FFDF7A" class="svg-center animate-pulse"/>
+              <circle cx="220" cy="148" r="4" fill="#F9A8D4" class="svg-center animate-pulse"/>
+              <circle cx="275" cy="112" r="4" fill="#FFDF7A" class="svg-center animate-pulse"/>
+              <circle cx="330" cy="78" r="4" fill="#FCE7F3" class="svg-center animate-pulse"/>
+              <circle cx="420" cy="78" r="4" fill="#F472B6" class="svg-center animate-pulse"/>
+              <circle cx="475" cy="112" r="4" fill="#FFF6D6" class="svg-center animate-pulse"/>
+              <circle cx="530" cy="148" r="4" fill="#F9A8D4" class="svg-center animate-pulse"/>
+              <circle cx="575" cy="180" r="4" fill="#FFDF7A" class="svg-center animate-pulse"/>
+
+              <rect x="165" y="205" width="420" height="210" fill="#1D223D" stroke="#0B132B" stroke-width="5" rx="8"/>
+              <rect x="165" y="205" width="420" height="15" fill="#000" opacity="0.4"/>
+
+              <polygon points="210,295 290,295 320,405 180,405" fill="url(#windowLightRay)" opacity="0.32"/>
+              <polygon points="460,295 540,295 570,405 430,405" fill="url(#windowLightRay)" opacity="0.32"/>
+
+              <g>
+                <circle cx="375" cy="145" r="25" fill="#FFDF7A" stroke="#3B2028" stroke-width="4"/>
+                <circle cx="375" cy="145" r="21" fill="#FFF6D6" opacity="0.9"/>
+                <line x1="375" y1="120" x2="375" y2="170" stroke="#3B2028" stroke-width="2.5"/>
+                <line x1="350" y1="145" x2="400" y2="145" stroke="#3B2028" stroke-width="2.5"/>
+              </g>
+
+              <rect x="215" y="225" width="70" height="70" fill="#FFDF7A" stroke="#3B2028" stroke-width="4" rx="5"/>
+              <rect x="220" y="230" width="60" height="60" fill="#FFF6D6" opacity="0.85" rx="3"/>
+              <line x1="250" y1="225" x2="250" y2="295" stroke="#3B2028" stroke-width="2.5"/>
+              <line x1="215" y1="260" x2="285" y2="260" stroke="#3B2028" stroke-width="2.5"/>
+
+              <rect x="465" y="225" width="70" height="70" fill="#FFDF7A" stroke="#3B2028" stroke-width="4" rx="5"/>
+              <rect x="470" y="230" width="60" height="60" fill="#FFF6D6" opacity="0.85" rx="3"/>
+              <line x1="500" y1="225" x2="500" y2="295" stroke="#3B2028" stroke-width="2.5"/>
+              <line x1="465" y1="260" x2="535" y2="260" stroke="#3B2028" stroke-width="2.5"/>
+
+              <path d="M 165 330 Q 178 280 170 240 Q 182 215 192 205" fill="none" stroke="#3D5A22" stroke-width="3"/>
+              <circle cx="174" cy="285" r="4" fill="#F472B6"/>
+              <circle cx="170" cy="248" r="3" fill="#FFDF7A"/>
+
+              <rect x="345" y="310" width="60" height="100" fill="#A04B57" stroke="#241218" stroke-width="4" rx="4"/>
+              <circle cx="357" cy="365" r="3.5" fill="#FFDF7A"/>
+
+              <rect x="185" y="305" width="380" height="14" fill="url(#barandaNightWood)" stroke="#140803" stroke-width="2"/>
+
+              <g class="svg-top-center animate-sway">
+                <line x1="215" y1="319" x2="215" y2="334" stroke="#241205" stroke-width="1.5"/>
+                <path d="M 205 334 Q 215 344 225 334 Z" fill="#241205"/>
+                <circle cx="215" cy="330" r="4" fill="#FFDF7A"/>
+              </g>
+              <g class="svg-top-center animate-sway" style="animation-delay: 1.5s;">
+                <line x1="535" y1="319" x2="535" y2="334" stroke="#241205" stroke-width="1.5"/>
+                <path d="M 525 334 Q 535 344 545 334 Z" fill="#241205"/>
+                <circle cx="535" cy="330" r="4" fill="#FFDF7A"/>
+              </g>
+
+              <rect x="195" y="319" width="14" height="91" fill="url(#barandaNightWood)" stroke="#140803" stroke-width="2"/>
+              <rect x="541" y="319" width="14" height="91" fill="url(#barandaNightWood)" stroke="#140803" stroke-width="2"/>
+              <rect x="320" y="319" width="12" height="91" fill="url(#barandaNightWood)" stroke="#140803" stroke-width="2"/>
+              <rect x="418" y="319" width="12" height="91" fill="url(#barandaNightWood)" stroke="#140803" stroke-width="2"/>
+
+              <rect x="175" y="405" width="400" height="15" fill="#2C1A0C" stroke="#140803" stroke-width="2" rx="2"/>
+
+              <g id="target-couple" transform="translate(275, 300)">
+                <ellipse cx="40" cy="106" rx="28" ry="5" fill="#000" opacity="0.5"/>
+                <path d="M 36 34 C 26 34, 22 65, 27 88 C 38 94, 54 94, 60 78 C 63 56, 56 34, 36 34 Z" fill="#3D2314"/>
+                <path d="M 12 50 C 12 36, 52 34, 58 50 L 56 104 L 16 104 Z" fill="#2C1A0C"/>
+                <path d="M 28 28 L 28 42 C 28 45, 38 45, 38 42 L 38 28 Z" fill="#FFF0E6"/>
+                <path d="M 20 12 C 20 28, 44 28, 44 12 Z" fill="#FFF0E6"/>
+                <path d="M 18 14 C 16 2, 30 0, 36 0 C 46 0, 50 8, 48 18 C 42 12, 28 10, 18 14 Z" fill="#140803"/>
+                <path d="M 36 60 C 36 50, 64 50, 62 60 L 67 104 L 31 104 Z" fill="#F4A7B9"/>
+                <path d="M 44 38 L 44 48 C 44 51, 52 51, 52 48 L 52 38 Z" fill="#FFF0E6"/>
+                <circle cx="47" cy="34" r="10" fill="#FFF0E6"/>
+                <path d="M 37 30 C 42 24, 54 24, 58 30 C 51 27, 43 27, 37 30 Z" fill="#3D2314"/>
+                <path d="M 18 46 Q 35 58 48 54" fill="none" stroke="#FFF0E6" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M 48 56 Q 35 50 25 52" fill="none" stroke="#FFF0E6" stroke-width="3.8" stroke-linecap="round"/>
+                <path d="M 34 -4 Q 34 -10 39 -10 Q 43 -10 45 -6 Q 47 -10 51 -10 Q 56 -10 56 -4 Q 56 2 45 7 Q 34 2 34 -4 Z" fill="#F472B6" class="svg-center animate-heartbeat"/>
+              </g>
+
+              <rect x="185" y="362" width="380" height="7" fill="#4A2E16" stroke="#140803" stroke-width="1.5" rx="2"/>
+              <rect x="185" y="398" width="380" height="5" fill="#4A2E16" stroke="#140803" stroke-width="1"/>
+              <line x1="205" y1="369" x2="205" y2="398" stroke="#654321" stroke-width="3"/>
+              <line x1="225" y1="369" x2="225" y2="398" stroke="#654321" stroke-width="3"/>
+              <line x1="245" y1="369" x2="245" y2="398" stroke="#654321" stroke-width="3"/>
+              <line x1="485" y1="369" x2="485" y2="398" stroke="#654321" stroke-width="3"/>
+              <line x1="505" y1="369" x2="505" y2="398" stroke="#654321" stroke-width="3"/>
+              <line x1="525" y1="369" x2="525" y2="398" stroke="#654321" stroke-width="3"/>
+
+              <g id="target-garden">
+                <path d="M 145 422 Q 180 380 215 422 Q 250 385 285 422 Z" fill="#233824"/>
+                <circle cx="178" cy="404" r="4.5" fill="#F472B6"/>
+                <circle cx="204" cy="410" r="3.5" fill="#FBCFE8"/>
+                <circle cx="232" cy="402" r="4" fill="#FFDF7A"/>
+                <circle cx="258" cy="411" r="3.5" fill="#E0A99E"/>
+
+                <path d="M 465 422 Q 500 380 535 422 Q 570 385 605 422 Z" fill="#233824"/>
+                <circle cx="496" cy="406" r="4" fill="#FFDF7A"/>
+                <circle cx="524" cy="400" r="4.5" fill="#F472B6"/>
+                <circle cx="552" cy="409" r="3.5" fill="#FBCFE8"/>
+                <circle cx="576" cy="404" r="3.5" fill="#FFD15C"/>
+              </g>
+
+              <g id="speech-bubble-top-couple" transform="translate(190, 226)" filter="url(#bubbleGlow)" class="animate-bounce-gentle">
+                <rect x="0" y="0" width="250" height="54" rx="16" fill="#1C2541" stroke="#F9A8D4" stroke-width="2" opacity="0.96"/>
+                <text id="bubble-line-1" x="125" y="24" font-family="'Plus Jakarta Sans', sans-serif" font-size="14" font-weight="600" fill="#FCE7F3" text-anchor="middle">
+                  Welcome to FayeNeel Hub
+                </text>
+                <text id="bubble-line-2" x="125" y="42" font-family="'Caveat', cursive" font-size="17" fill="#F472B6" text-anchor="middle">
+                  ♥ glad you're here
+                </text>
+                <polygon points="120,54 130,54 125,64" fill="#1C2541" stroke="#F9A8D4" stroke-width="2" stroke-linejoin="round"/>
+                <polygon points="121,53 129,53 125,60" fill="#1C2541"/>
+              </g>
+            </g>
+
+            <!-- CLICKABLE MAILBOX BESIDE THE HOUSE -->
+            <g
+              id="mailbox-trigger"
+              data-mailbox-url=""
+              role="button"
+              tabindex="0"
+              onclick="handleMailboxClick()"
+              onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); handleMailboxClick(); }"
+              aria-label="Open mailbox"
+              transform="translate(650, 265)"
+            >
+              <ellipse cx="46" cy="155" rx="34" ry="7" fill="#000" opacity="0.45"/>
+              <rect x="40" y="88" width="12" height="67" rx="3" fill="#4A2E16" stroke="#140803" stroke-width="2.5"/>
+              <rect x="31" y="148" width="30" height="8" rx="3" fill="#2C1A0C" stroke="#140803" stroke-width="2"/>
+              <path d="M 10 62 C 10 42, 76 42, 76 62 L 76 92 L 10 92 Z" fill="#A04B57" stroke="#241218" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M 14 58 C 14 48, 36 48, 36 58 L 36 90 L 14 90 Z" fill="#C45C6A" opacity="0.55"/>
+              <rect x="44" y="65" width="22" height="5" rx="2.5" fill="#241218" opacity="0.65"/>
+
+              <g id="mailbox-flag" transform="translate(73, 66)">
+                <rect x="0" y="-20" width="5" height="22" rx="2" fill="#FFDF7A" stroke="#241218" stroke-width="1.5"/>
+                <rect x="5" y="-20" width="14" height="9" rx="2" fill="#F472B6" stroke="#241218" stroke-width="1.5"/>
+              </g>
+
+              <circle id="mailbox-dot" cx="25" cy="52" r="5" fill="#FFDF7A" class="svg-center animate-pulse" style="display: none;"/>
+
+              <g transform="translate(6, 6)" filter="url(#bubbleGlow)" class="animate-bounce-gentle">
+                <rect x="0" y="0" width="80" height="28" rx="11" fill="#1C2541" stroke="#FFDF7A" stroke-width="1.6" opacity="0.96"/>
+                <text id="mailbox-tag-text" x="40" y="18" font-family="'Caveat', cursive" font-size="16" fill="#FCE7F3" text-anchor="middle">
+                  mailbox
+                </text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="flex justify-center mt-2">
+          <button
+            type="button"
+            onclick="showView('interior-view')"
+            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-night-800/85 border border-blush-400/45 text-blush-200 text-xs sm:text-sm font-medium shadow-[0_0_20px_rgba(244,114,182,0.22)] animate-pulse hover:bg-night-700 hover:border-gold-300/60 transition-colors cursor-pointer"
+          >
+            <span>Tap the house to enter</span>
+            <span class="text-gold-300" aria-hidden="true">✨</span>
+          </button>
+        </div>
+
+        <p class="text-center font-handwritten text-xl sm:text-2xl text-blush-200 mt-2.5 px-2">
+          "Where warm hugs and sweet memories live"
+        </p>
+      </div>
+    </div>
+
+    <!-- VIEW 2: INSIDE VIEW -->
+    <section
+      id="interior-view"
+      class="page-view view-hidden relative w-full max-w-2xl flex-col items-center justify-center px-1 py-4 sm:py-6"
+      aria-label="Inside FayeNeel Hub"
+    >
+      <div class="w-full flex items-center justify-start mb-6">
+        <button
+          type="button"
+          onclick="showView('home-view')"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-night-800/85 hover:bg-night-700 active:scale-95 border border-blush-400/40 hover:border-gold-300/60 text-blush-200 hover:text-gold-100 text-sm font-semibold shadow-[0_4px_18px_rgba(244,114,182,0.16)] transition-all cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Back to House</span>
+        </button>
+      </div>
+
+      <div class="text-center mb-7 relative">
+        <span class="absolute -top-3 -left-6 text-blush-300 text-xs animate-twinkle select-none" aria-hidden="true">✦</span>
+        <span class="absolute -top-2 -right-6 text-gold-300 text-sm animate-twinkle twinkle-delay-1 select-none" aria-hidden="true">✦</span>
+
+        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blush-200 via-gold-300 to-blush-300 drop-shadow-[0_2px_12px_rgba(244,114,182,0.3)]">
+          Inside FayeNeel Hub
+        </h2>
+        <p class="font-handwritten text-xl sm:text-2xl text-blush-300 mt-1">
+          a quiet little room for each of our stories
+        </p>
+      </div>
+
+      <div class="w-full flex flex-col gap-4">
+        <a
+          href="#"
+          data-title="Neel's favourite things about Faye"
+          onclick="handleSectionLink(event, this)"
+          class="group relative w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-night-800/80 hover:bg-night-700/85 backdrop-blur-md border border-blush-400/35 hover:border-blush-300/70 shadow-[0_10px_30px_rgba(244,114,182,0.14)] hover:shadow-[0_12px_36px_rgba(244,114,182,0.28)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985] overflow-hidden"
+        >
+          <div class="absolute -right-8 -top-8 w-28 h-28 bg-blush-400/10 rounded-full blur-2xl pointer-events-none group-hover:bg-blush-400/20 transition-colors"></div>
+          <div class="flex items-center gap-4 min-w-0 relative">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-blush-400/15 border border-blush-300/30 flex items-center justify-center text-2xl sm:text-3xl shadow-inner group-hover:scale-105 transition-transform">
+              <span aria-hidden="true">🌸</span>
+            </div>
+            <div class="min-w-0 text-left">
+              <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-blush-300 font-bold mb-0.5">Room 01</div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-gold-100 group-hover:text-blush-100 transition-colors leading-snug">
+                Neel's favourite things about Faye
+              </h3>
+            </div>
+          </div>
+          <span class="shrink-0 w-9 h-9 rounded-full bg-night-900/60 border border-blush-400/25 flex items-center justify-center text-blush-300 group-hover:text-gold-300 group-hover:border-gold-300/50 transition-all text-base" aria-hidden="true">
+            →
+          </span>
+        </a>
+
+        <a
+          href="#"
+          data-title="Faye's Favourite things about Neel"
+          onclick="handleSectionLink(event, this)"
+          class="group relative w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-night-800/80 hover:bg-night-700/85 backdrop-blur-md border border-gold-400/35 hover:border-gold-300/70 shadow-[0_10px_30px_rgba(255,209,92,0.1)] hover:shadow-[0_12px_36px_rgba(255,209,92,0.22)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985] overflow-hidden"
+        >
+          <div class="absolute -right-8 -top-8 w-28 h-28 bg-gold-400/10 rounded-full blur-2xl pointer-events-none group-hover:bg-gold-400/20 transition-colors"></div>
+          <div class="flex items-center gap-4 min-w-0 relative">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gold-400/15 border border-gold-300/30 flex items-center justify-center text-2xl sm:text-3xl shadow-inner group-hover:scale-105 transition-transform">
+              <span aria-hidden="true">✨</span>
+            </div>
+            <div class="min-w-0 text-left">
+              <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-gold-300 font-bold mb-0.5">Room 02</div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-gold-100 group-hover:text-gold-300 transition-colors leading-snug">
+                Faye's Favourite things about Neel
+              </h3>
+            </div>
+          </div>
+          <span class="shrink-0 w-9 h-9 rounded-full bg-night-900/60 border border-gold-400/25 flex items-center justify-center text-gold-300 group-hover:text-blush-200 group-hover:border-blush-300/50 transition-all text-base" aria-hidden="true">
+            →
+          </span>
+        </a>
+
+        <a
+          href="#"
+          data-title="Quelore sec"
+          onclick="handleSectionLink(event, this)"
+          class="group relative w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-night-800/80 hover:bg-night-700/85 backdrop-blur-md border border-blush-300/35 hover:border-blush-300/70 shadow-[0_10px_30px_rgba(249,168,212,0.12)] hover:shadow-[0_12px_36px_rgba(249,168,212,0.24)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985] overflow-hidden"
+        >
+          <div class="absolute -right-8 -top-8 w-28 h-28 bg-roseclay/15 rounded-full blur-2xl pointer-events-none group-hover:bg-roseclay/25 transition-colors"></div>
+          <div class="flex items-center gap-4 min-w-0 relative">
+            <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-blush-300/15 border border-blush-200/30 flex items-center justify-center text-2xl sm:text-3xl shadow-inner group-hover:scale-105 transition-transform">
+              <span aria-hidden="true">💌</span>
+            </div>
+            <div class="min-w-0 text-left">
+              <div class="text-[10px] sm:text-xs uppercase tracking-[0.18em] text-blush-200 font-bold mb-0.5">Room 03</div>
+              <h3 class="font-serif text-lg sm:text-xl font-bold text-gold-100 group-hover:text-blush-100 transition-colors leading-snug">
+                Quelore sec
+              </h3>
+            </div>
+          </div>
+          <span class="shrink-0 w-9 h-9 rounded-full bg-night-900/60 border border-blush-300/25 flex items-center justify-center text-blush-200 group-hover:text-gold-300 group-hover:border-gold-300/50 transition-all text-base" aria-hidden="true">
+            →
+          </span>
+        </a>
+      </div>
+
+      <p class="text-center font-handwritten text-lg sm:text-xl text-blush-300/80 mt-7">
+        more memories &amp; rooms coming soon ♥
+      </p>
+    </section>
+
+    <!-- VIEW 3: ABOUT US VIEW -->
+    <section
+      id="about-view"
+      class="page-view view-hidden relative w-full max-w-2xl flex-col items-center justify-center px-1 py-4 sm:py-6"
+      aria-label="About Faye and Neel"
+    >
+      <div class="w-full flex items-center justify-start mb-6">
+        <button
+          type="button"
+          onclick="showView('home-view')"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-night-800/85 hover:bg-night-700 active:scale-95 border border-blush-400/40 hover:border-gold-300/60 text-blush-200 hover:text-gold-100 text-sm font-semibold shadow-[0_4px_18px_rgba(244,114,182,0.16)] transition-all cursor-pointer"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Back to House</span>
+        </button>
+      </div>
+
+      <div class="w-full p-[1.5px] rounded-3xl bg-gradient-to-br from-blush-400/60 via-gold-300/45 to-blush-300/50 shadow-[0_14px_40px_rgba(244,114,182,0.2)]">
+        <div class="bg-night-800/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 text-center relative overflow-hidden">
+          <div class="absolute -top-12 -right-12 w-40 h-40 bg-blush-400/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-12 -left-12 w-40 h-40 bg-gold-300/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush-400/15 border border-blush-300/35 text-2xl mb-3 animate-heartbeat" aria-hidden="true">
+            ♥
+          </span>
+
+          <div class="text-[11px] uppercase tracking-[0.2em] text-blush-300 font-bold">Our Story</div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blush-200 via-gold-300 to-blush-300 mt-1">
+            About Faye &amp; Neel
+          </h2>
+          <p class="font-handwritten text-xl sm:text-2xl text-gold-300/90 mt-1">
+            started November 24, 2026
+          </p>
+
+          <div class="space-y-4 text-sm sm:text-base text-gold-100/90 leading-relaxed mt-5 max-w-xl mx-auto">
+            <p>
+              FayeNeel Hub is our little corner of the internet—built to hold the quiet laughs, late-night talks, warm hugs, and everyday details that make us <span class="text-blush-200 font-semibold">us</span>.
+            </p>
+            <p>
+              Every room inside the house is a keepsake: the things Neel adores about Faye, the things Faye cherishes about Neel, and the little lore only we understand.
+            </p>
+          </div>
+
+          <div class="mt-7 flex flex-col items-center gap-2">
+            <a
+              href="#"
+              data-title="About Us Page"
+              onclick="handleSectionLink(event, this)"
+              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-blush-500/90 via-blush-400/90 to-gold-400/90 hover:brightness-110 active:scale-95 text-night-900 font-bold text-sm sm:text-base shadow-[0_8px_28px_rgba(244,114,182,0.35)] transition-all"
+            >
+              <span>Visit Full About Us Page</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <span class="text-[11px] text-blush-200/70">
+              External link ready for your future URL
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mailbox Pop-Up Modal -->
+  <div
+    id="mailbox-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mailbox-modal-title"
+    class="hidden fixed inset-0 z-50 bg-night-900/75 backdrop-blur-sm flex items-center justify-center p-4"
+    onclick="if (event.target === this) closeMailboxModal()"
+  >
+    <div class="w-full max-w-sm p-[1.5px] rounded-3xl bg-gradient-to-br from-gold-300 via-blush-400 to-gold-400 shadow-[0_18px_50px_rgba(0,0,0,0.6)]">
+      <div class="bg-night-800 rounded-3xl p-6 text-center">
+        <div id="mailbox-modal-icon" class="text-4xl mb-2">💌</div>
+        <h3 id="mailbox-modal-title" class="font-serif text-2xl font-bold text-gold-300">
+          something is waiting for you
+        </h3>
+        <p id="mailbox-modal-desc" class="font-handwritten text-xl text-blush-200 mt-1">
+          A little note was left by the gate.
+        </p>
+
+        <div class="mt-5 flex items-center justify-center gap-3">
+          <a
+            id="mailbox-open-link"
+            href=""
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-2.5 rounded-full bg-gradient-to-r from-blush-500 to-gold-400 text-night-900 font-bold text-sm hover:brightness-110 transition"
+          >
+            Open Mail ↗
+          </a>
+          <button
+            type="button"
+            onclick="closeMailboxModal()"
+            class="px-4 py-2.5 rounded-full bg-night-900 border border-blush-400/35 text-blush-200 text-sm font-semibold hover:text-gold-100 cursor-pointer"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Notification -->
+  <div
+    id="toast-notice"
+    role="status"
+    aria-live="polite"
+    class="toast-hidden fixed bottom-6 left-1/2 z-50 px-5 py-3 rounded-2xl bg-night-800/95 backdrop-blur-md border border-blush-400/50 text-gold-100 text-xs sm:text-sm font-medium shadow-[0_8px_30px_rgba(0,0,0,0.45)] flex items-center gap-2 whitespace-nowrap max-w-[92vw]"
+  >
+    <span class="text-blush-400" aria-hidden="true">♥</span>
+    <span id="toast-message" class="truncate">Link coming soon ✨</span>
+  </div>
+
+  <!-- Compact Romantic Footer -->
+  <footer class="py-5 mt-4 text-center text-xs text-blush-300/70 border-t border-blush-400/15">
+    FayeNeel Hub &copy; 2026 • Made with love
+  </footer>
+
+  <script>
+    // ================================================================
+    // MAILBOX LINK CONFIG (Index)
+    // Paste your URL here (e.g. 'https://example.com/letter').
+    // Leave empty ('') or '#' when there is no mail. cdacdi
+    // ================================================================
+    const MAILBOX_LINK = '';
+
+    function resolveMailboxUrl() {
+      const trigger = document.getElementById('mailbox-trigger');
+      const raw =
+        (typeof window.MAILBOX_LINK === 'string' && window.MAILBOX_LINK.trim()) ||
+        (trigger && trigger.dataset.mailboxUrl && trigger.dataset.mailboxUrl.trim()) ||
+        (typeof MAILBOX_LINK === 'string' && MAILBOX_LINK.trim()) ||
+        '';
+
+      if (!raw || raw === '#') return '';
+      if (/^https?:\/\//i.test(raw)) return raw;
+      return `https://${raw}`;
+    }
+
+    function syncMailboxVisualState() {
+      const url = resolveMailboxUrl();
+      const hasLink = Boolean(url);
+      const dot = document.getElementById('mailbox-dot');
+      const flag = document.getElementById('mailbox-flag');
+      const tagText = document.getElementById('mailbox-tag-text');
+
+      if (dot) dot.style.display = hasLink ? 'block' : 'none';
+      if (flag) {
+        flag.setAttribute('transform', hasLink ? 'translate(73, 66) rotate(-42)' : 'translate(73, 66) rotate(0)');
+      }
+      if (tagText) tagText.textContent = hasLink ? 'new mail!' : 'mailbox';
+    }
+
+    function handleMailboxClick() {
+      const url = resolveMailboxUrl();
+      const modal = document.getElementById('mailbox-modal');
+      const icon = document.getElementById('mailbox-modal-icon');
+      const title = document.getElementById('mailbox-modal-title');
+      const desc = document.getElementById('mailbox-modal-desc');
+      const openLink = document.getElementById('mailbox-open-link');
+
+      if (!url) {
+        showToast('nothing');
+        if (modal && icon && title && desc && openLink) {
+          icon.textContent = '📭';
+          title.textContent = 'nothing';
+          desc.textContent = 'No letter is waiting in the mailbox right now.';
+          openLink.classList.add('hidden');
+          modal.classList.remove('hidden');
+        }
+        return;
+      }
+
+      showToast('something is waiting for you');
+      if (modal && icon && title && desc && openLink) {
+        icon.textContent = '💌';
+        title.textContent = 'something is waiting for you';
+        desc.textContent = 'Tap below to open your surprise link.';
+        openLink.href = url;
+        openLink.classList.remove('hidden');
+        modal.classList.remove('hidden');
+      }
+    }
+
+    function closeMailboxModal() {
+      document.getElementById('mailbox-modal')?.classList.add('hidden');
+    }
+
+    function showView(viewId) {
+      const views = ['home-view', 'interior-view', 'about-view'];
+      views.forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (id === viewId) {
+          el.classList.remove('view-hidden');
+          requestAnimationFrame(() => {
+            el.classList.add('view-active');
+          });
+        } else {
+          el.classList.remove('view-active');
+          el.classList.add('view-hidden');
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-notice');
+      const msgEl = document.getElementById('toast-message');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = message;
+      toast.classList.remove('toast-hidden');
+      toast.classList.add('toast-visible');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('toast-visible');
+        toast.classList.add('toast-hidden');
+      }, 2600);
+    }
+
+    function handleSectionLink(event, anchorEl) {
+      const href = anchorEl.getAttribute('href');
+      if (!href || href === '#') {
+        event.preventDefault();
+        showToast('Link coming soon ✨');
+      }
+    }
+
+    const startDate = new Date('2026-11-24T00:00:00');
+    const ANNIVERSARY_CYCLE_DAYS = 30;
+    let activeDecoratedAnniversary = null;
+
+    function getOrdinal(n) {
+      const mod100 = n % 100;
+      if (mod100 >= 11 && mod100 <= 13) return `${n}th`;
+      switch (n % 10) {
+        case 1: return `${n}st`;
+        case 2: return `${n}nd`;
+        case 3: return `${n}rd`;
+        default: return `${n}th`;
+      }
+    }
+
+    function getAnniversaryTier(n) {
+      if (n % 12 === 0) {
+        return {
+          tierClass: 'anniv-tier-yearly',
+          glyphs: ['👑', '✨', '💖', '🌟', '🥂'],
+          subtitle: `One full year of 30-day chapters (${n * 30} days)`
+        };
+      }
+      if (n % 6 === 0) {
+        return {
+          tierClass: 'anniv-tier-halfyear',
+          glyphs: ['🌹', '✨', '💝', '🕯️', '🎉'],
+          subtitle: `Half-year milestone — ${n * 30} days of us`
+        };
+      }
+      return {
+        tierClass: 'anniv-tier-standard',
+        glyphs: ['🌸', '✨', '💕', '🎀', '🎊'],
+        subtitle: `Celebrating ${n * 30} days of Faye & Neel`
+      };
+    }
+
+    function renderCelebrationParticles(glyphs) {
+      const container = document.getElementById('celebration-particles');
+      if (!container) return;
+
+      const count = 26;
+      const fragment = document.createDocumentFragment();
+      container.innerHTML = '';
+
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('span');
+        piece.className = 'celebration-piece';
+        piece.textContent = glyphs[i % glyphs.length];
+        piece.style.left = `${(i * 3.9 + (i % 3) * 1.4) % 98}%`;
+        piece.style.fontSize = `${13 + (i % 4) * 4}px`;
+        piece.style.setProperty('--dur', `${5.8 + (i % 5) * 1.3}s`);
+        piece.style.setProperty('--delay', `${(i % 7) * -0.9}s`);
+        piece.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * (25 + (i % 4) * 20)}px`);
+        piece.style.setProperty('--spin', `${(i % 2 === 0 ? 1 : -1) * (220 + (i % 3) * 180)}deg`);
+        fragment.appendChild(piece);
+      }
+
+      container.appendChild(fragment);
+    }
+
+    function applyAnniversaryDecorations(anniversaryNumber) {
+      const body = document.body;
+      const banner = document.getElementById('anniversary-banner');
+      const badge = document.getElementById('anniv-badge');
+      const subtitle = document.getElementById('anniv-subtitle');
+      const bunting = document.getElementById('svg-anniv-bunting');
+      const counterRing = document.getElementById('counter-ring');
+      const bubbleLine1 = document.getElementById('bubble-line-1');
+      const bubbleLine2 = document.getElementById('bubble-line-2');
+
+      body.classList.remove('anniv-tier-standard', 'anniv-tier-halfyear', 'anniv-tier-yearly');
+
+      if (!anniversaryNumber || anniversaryNumber < 1) {
+        body.classList.remove('anniv-active');
+        if (banner) banner.classList.add('hidden');
+        if (bunting) bunting.style.display = 'none';
+        if (counterRing) {
+          counterRing.className = 'p-[1.5px] rounded-full bg-gradient-to-r from-blush-400/70 via-gold-300/70 to-blush-400/70 shadow-[0_0_28px_rgba(244,114,182,0.28)] max-w-full transition-all duration-500';
+        }
+        if (bubbleLine1) bubbleLine1.textContent = 'Welcome to FayeNeel Hub';
+        if (bubbleLine2) bubbleLine2.textContent = "♥ glad you're here";
+        activeDecoratedAnniversary = null;
+        return;
+      }
+
+      const config = getAnniversaryTier(anniversaryNumber);
+      const ordinal = getOrdinal(anniversaryNumber);
+
+      body.classList.add('anniv-active', config.tierClass);
+      if (banner) banner.classList.remove('hidden');
+      if (badge) badge.textContent = `🎉 ${ordinal} 30-Day Anniversary`;
+      if (subtitle) subtitle.textContent = config.subtitle;
+      if (bunting) bunting.style.display = 'block';
+
+      if (counterRing) {
+        counterRing.className = 'p-[2px] rounded-full bg-gradient-to-r from-gold-300 via-blush-400 to-gold-300 anniv-border shadow-[0_0_38px_rgba(255,209,92,0.45)] max-w-full transition-all duration-500';
+      }
+      if (bubbleLine1) bubbleLine1.textContent = `Happy ${ordinal} 30-Day Anniversary!`;
+      if (bubbleLine2) bubbleLine2.textContent = `♥ ${anniversaryNumber * 30} cozy days together`;
+
+      if (activeDecoratedAnniversary !== anniversaryNumber) {
+        renderCelebrationParticles(config.glyphs);
+        activeDecoratedAnniversary = anniversaryNumber;
+      }
+    }
+
+    function updateRelationshipCounter() {
+      const now = new Date();
+      let diffMs = now - startDate;
+      const isFuture = diffMs < 0;
+
+      if (isFuture) {
+        diffMs = Math.abs(diffMs);
+      }
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      const labelEl = document.getElementById('counter-label');
+      const daysEl = document.getElementById('days-count');
+      const unitEl = document.getElementById('days-unit');
+      const hoursEl = document.getElementById('hours-count');
+      const minutesEl = document.getElementById('minutes-count');
+      const secondsEl = document.getElementById('seconds-count');
+
+      if (labelEl) labelEl.textContent = isFuture ? 'Countdown to Us' : 'Days Together';
+      if (daysEl) daysEl.textContent = days;
+      if (unitEl) unitEl.textContent = days === 1 ? 'Day' : 'Days';
+      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+      if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+      if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+
+      const isAnniversaryDay = !isFuture && days > 0 && days % ANNIVERSARY_CYCLE_DAYS === 0;
+      applyAnniversaryDecorations(isAnniversaryDay ? days / ANNIVERSARY_CYCLE_DAYS : null);
+    }
+
+    syncMailboxVisualState();
+    updateRelationshipCounter();
+    setInterval(updateRelationshipCounter, 1000);
+  </script>
+  
+  <!-- Background Music Player (Whole Page) -->
+  <audio id="bgm-audio" loop preload="none"></audio>
+
+  <button
+    id="bgm-toggle"
+    type="button"
+    onclick="toggleBackgroundMusic()"
+    aria-pressed="false"
+    aria-label="Toggle background music"
+    class="fixed bottom-6 left-4 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-night-800/90 hover:bg-night-700/95 backdrop-blur-md border border-blush-400/45 hover:border-gold-300/65 text-blush-200 hover:text-gold-100 text-xs font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all cursor-pointer"
+  >
+    <span id="bgm-icon" class="text-gold-300 text-sm leading-none" aria-hidden="true">♪</span>
+    <span id="bgm-label">Music: Off</span>
+  </button>
+
+  <script>
+    (function () {
+      // Optional: paste a direct MP3/OGG URL here (e.g. './assets/cozy-theme.mp3').
+      // Leave empty ('') to use the built-in zero-cost cozy synth loop.
+      const BGM_SRC = '';
+      const STORAGE_KEY = 'fayeneel_bgm_enabled';
+
+      const audioEl = document.getElementById('bgm-audio');
+      const btnEl = document.getElementById('bgm-toggle');
+      const iconEl = document.getElementById('bgm-icon');
+      const labelEl = document.getElementById('bgm-label');
+
+      let isPlaying = false;
+      let audioCtx = null;
+      let masterGain = null;
+      let loopTimer = null;
+      let stepIndex = 0;
+
+      // Soft Fmaj7 -> Em7 -> Dm7 -> Cmaj7 arpeggio frequencies
+      const progression = [
+        [174.61, 220.00, 261.63, 329.63],
+        [164.81, 196.00, 246.94, 392.00],
+        [146.83, 174.61, 220.00, 261.63],
+        [130.81, 196.00, 246.94, 329.63]
+      ];
+
+      function syncButton() {
+        if (!btnEl || !iconEl || !labelEl) return;
+        btnEl.setAttribute('aria-pressed', String(isPlaying));
+        iconEl.className = isPlaying
+          ? 'text-gold-300 text-sm leading-none animate-pulse'
+          : 'text-blush-300 text-sm leading-none';
+        labelEl.textContent = isPlaying ? 'Music: On' : 'Music: Off';
+      }
+
+      function playSynthStep() {
+        if (!isPlaying || !audioCtx || !masterGain) return;
+        const chord = progression[Math.floor(stepIndex / 4) % progression.length];
+        const freq = chord[stepIndex % chord.length];
+        stepIndex += 1;
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(0.06, now + 0.35);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+        osc.connect(noteGain);
+        noteGain.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + 2.5);
+      }
+
+      function startSynth() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = 0.45;
+          masterGain.connect(audioCtx.destination);
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        clearInterval(loopTimer);
+        playSynthStep();
+        loopTimer = setInterval(playSynthStep, 950);
+      }
+
+      function stopSynth() {
+        clearInterval(loopTimer);
+        loopTimer = null;
+      }
+
+      async function startMusic() {
+        const cleanSrc = BGM_SRC.trim();
+        if (cleanSrc && audioEl) {
+          try {
+            if (audioEl.src !== cleanSrc) {
+              audioEl.src = cleanSrc;
+              audioEl.volume = 0.45;
+            }
+            await audioEl.play();
+            isPlaying = true;
+            localStorage.setItem(STORAGE_KEY, '1');
+            syncButton();
+            return;
+          } catch (_) {
+            // Fall back to built-in synth if file fails to load
+          }
+        }
+        isPlaying = true;
+        startSynth();
+        localStorage.setItem(STORAGE_KEY, '1');
+        syncButton();
+      }
+
+      function stopMusic() {
+        isPlaying = false;
+        if (audioEl && !audioEl.paused) {
+          audioEl.pause();
+        }
+        stopSynth();
+        localStorage.setItem(STORAGE_KEY, '0');
+        syncButton();
+      }
+
+      window.toggleBackgroundMusic = function () {
+        if (isPlaying) {
+          stopMusic();
+          if (typeof showToast === 'function') showToast('Background music paused');
+        } else {
+          startMusic();
+          if (typeof showToast === 'function') showToast('Background music playing ♪');
+        }
+      };
+
+      // Unlock once on first user interaction if user previously left music on
+      if (localStorage.getItem(STORAGE_KEY) === '1') {
+        const unlockOnce = () => {
+          if (!isPlaying) startMusic();
+          document.removeEventListener('pointerdown', unlockOnce);
+          document.removeEventListener('keydown', unlockOnce);
+        };
+        document.addEventListener('pointerdown', unlockOnce, { once: true });
+        document.addEventListener('keydown', unlockOnce, { once: true });
+      }
+
+      syncButton();
+    })();
+  </script>
+</body>
+</html>
