@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>FayeNeel Hub</title>
-  <link rel="manifest" href="./manifest.json">
+  <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#0B132B">
-  <link rel="apple-touch-icon" href="./icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icon-192.png">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -151,12 +153,12 @@
     .twinkle-delay-3 { animation-delay: 1.8s; }
 
     .page-view {
-      transition: opacity 0.35s ease, transform 0.35s ease;
+      transition: opacity 0.3s ease, transform 0.3s ease;
     }
     .page-view.view-hidden {
       display: none;
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(12px);
     }
     .page-view.view-active {
       display: flex;
@@ -176,6 +178,20 @@
       opacity: 1;
       pointer-events: auto;
       transform: translate(-50%, 0);
+    }
+
+    #installPopup {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    #installPopup.popup-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+    #installPopup.popup-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
     }
 
     .house-trigger:hover svg,
@@ -780,7 +796,7 @@
   </div>
 
   <!-- Compact Romantic Footer -->
-  <footer class="py-5 mt-4 text-center text-xs text-blush-300/70 border-t border-blush-400/15">
+  <footer class="py-5 mt-4 pb-24 sm:pb-6 text-center text-xs text-blush-300/70 border-t border-blush-400/15">
     FayeNeel Hub &copy; 2026 • Made with love
   </footer>
 
@@ -788,7 +804,7 @@
     // ================================================================
     // MAILBOX LINK CONFIG (Index)
     // Paste your URL here (e.g. 'https://example.com/letter').
-    // Leave empty ('') or '#' when there is no mail. cdacdi
+    // Leave empty ('') or '#' when there is no mail.
     // ================================================================
     const MAILBOX_LINK = '';
 
@@ -854,6 +870,12 @@
       document.getElementById('mailbox-modal')?.classList.add('hidden');
     }
 
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMailboxModal();
+      }
+    });
+
     function showView(viewId) {
       const views = ['home-view', 'interior-view', 'about-view'];
       views.forEach((id) => {
@@ -861,8 +883,10 @@
         if (!el) return;
         if (id === viewId) {
           el.classList.remove('view-hidden');
+          el.style.opacity = '0';
           requestAnimationFrame(() => {
             el.classList.add('view-active');
+            el.style.opacity = '';
           });
         } else {
           el.classList.remove('view-active');
@@ -1041,7 +1065,7 @@
     updateRelationshipCounter();
     setInterval(updateRelationshipCounter, 1000);
   </script>
-  
+
   <!-- Background Music Player (Whole Page) -->
   <audio id="bgm-audio" loop preload="none"></audio>
 
@@ -1059,8 +1083,6 @@
 
   <script>
     (function () {
-      // Optional: paste a direct MP3/OGG URL here (e.g. './assets/cozy-theme.mp3').
-      // Leave empty ('') to use the built-in zero-cost cozy synth loop.
       const BGM_SRC = '';
       const STORAGE_KEY = 'fayeneel_bgm_enabled';
 
@@ -1075,13 +1097,26 @@
       let loopTimer = null;
       let stepIndex = 0;
 
-      // Soft Fmaj7 -> Em7 -> Dm7 -> Cmaj7 arpeggio frequencies
       const progression = [
         [174.61, 220.00, 261.63, 329.63],
         [164.81, 196.00, 246.94, 392.00],
         [146.83, 174.61, 220.00, 261.63],
         [130.81, 196.00, 246.94, 329.63]
       ];
+
+      function readSavedPref() {
+        try {
+          return localStorage.getItem(STORAGE_KEY) === '1';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function writeSavedPref(val) {
+        try {
+          localStorage.setItem(STORAGE_KEY, val ? '1' : '0');
+        } catch (_) {}
+      }
 
       function syncButton() {
         if (!btnEl || !iconEl || !labelEl) return;
@@ -1127,7 +1162,7 @@
           masterGain.connect(audioCtx.destination);
         }
         if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
+          audioCtx.resume().catch(() => {});
         }
         clearInterval(loopTimer);
         playSynthStep();
@@ -1149,16 +1184,14 @@
             }
             await audioEl.play();
             isPlaying = true;
-            localStorage.setItem(STORAGE_KEY, '1');
+            writeSavedPref(true);
             syncButton();
             return;
-          } catch (_) {
-            // Fall back to built-in synth if file fails to load
-          }
+          } catch (_) {}
         }
         isPlaying = true;
         startSynth();
-        localStorage.setItem(STORAGE_KEY, '1');
+        writeSavedPref(true);
         syncButton();
       }
 
@@ -1168,7 +1201,7 @@
           audioEl.pause();
         }
         stopSynth();
-        localStorage.setItem(STORAGE_KEY, '0');
+        writeSavedPref(false);
         syncButton();
       }
 
@@ -1182,8 +1215,7 @@
         }
       };
 
-      // Unlock once on first user interaction if user previously left music on
-      if (localStorage.getItem(STORAGE_KEY) === '1') {
+      if (readSavedPref()) {
         const unlockOnce = () => {
           if (!isPlaying) startMusic();
           document.removeEventListener('pointerdown', unlockOnce);
@@ -1196,14 +1228,126 @@
       syncButton();
     })();
   </script>
+
+  <!-- Theme-Matched Install App Popup -->
+  <div
+    id="installPopup"
+    role="dialog"
+    aria-labelledby="installTitle"
+    class="popup-hidden fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-50 max-w-[310px] w-[calc(100vw-2rem)] p-[1.5px] rounded-2xl bg-gradient-to-br from-gold-300/80 via-blush-400/80 to-gold-400/70 shadow-[0_14px_38px_rgba(0,0,0,0.6),0_0_24px_rgba(244,114,182,0.22)]"
+  >
+    <div class="bg-night-800/95 backdrop-blur-md rounded-2xl p-4 text-gold-100">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-blush-400/15 border border-blush-300/35 flex items-center justify-center text-xl" aria-hidden="true">
+          🏠
+        </div>
+        <div class="min-w-0 flex-1">
+          <div id="installTitle" class="font-serif text-base font-bold text-gold-300 leading-tight">
+            Install FayeNeel Hub
+          </div>
+          <p id="installMsg" class="text-xs text-blush-200/85 mt-1 leading-relaxed">
+            Keep our little house on your home screen for quick, cozy access.
+          </p>
+          <div class="mt-3.5 flex items-center justify-end gap-2">
+            <button
+              id="dismissBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-night-900/85 border border-blush-400/30 text-blush-200 hover:text-gold-100 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Later
+            </button>
+            <button
+              id="installBtn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-blush-500 to-gold-400 text-night-900 text-xs font-bold shadow-[0_4px_16px_rgba(244,114,182,0.3)] hover:brightness-110 transition cursor-pointer"
+            >
+              Install
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker
-          .register('./sw.js')
-          .catch((err) => console.error('Service Worker registration failed:', err));
+    (function () {
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      let deferredPrompt = null;
+      const popup = document.getElementById('installPopup');
+      const installBtn = document.getElementById('installBtn');
+      const dismissBtn = document.getElementById('dismissBtn');
+      const installMsg = document.getElementById('installMsg');
+
+      if (!popup || !installBtn || !dismissBtn || !installMsg) return;
+
+      const isStandalone =
+        window.matchMedia('(display-mode: standalone)').matches ||
+        Boolean(window.navigator.standalone);
+
+      function wasDismissed() {
+        try {
+          return sessionStorage.getItem('fayeneel_install_dismissed') === '1';
+        } catch (_) {
+          return false;
+        }
+      }
+
+      function markDismissed() {
+        try {
+          sessionStorage.setItem('fayeneel_install_dismissed', '1');
+        } catch (_) {}
+      }
+
+      function showPopup() {
+        popup.classList.remove('popup-hidden');
+        popup.classList.add('popup-visible');
+      }
+
+      function hidePopup() {
+        popup.classList.remove('popup-visible');
+        popup.classList.add('popup-hidden');
+      }
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        if (isStandalone || wasDismissed()) return;
+        deferredPrompt = e;
+        showPopup();
       });
-    }
+
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
+        hidePopup();
+      });
+
+      installBtn.addEventListener('click', async () => {
+        if (!deferredPrompt) return;
+        deferredPrompt.prompt();
+        try {
+          await deferredPrompt.userChoice;
+        } finally {
+          deferredPrompt = null;
+          hidePopup();
+        }
+      });
+
+      dismissBtn.addEventListener('click', () => {
+        hidePopup();
+        markDismissed();
+      });
+
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+      if (isIOS && !isStandalone && !wasDismissed()) {
+        installMsg.innerHTML = 'Tap <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>.';
+        installBtn.classList.add('hidden');
+        showPopup();
+      }
+    })();
   </script>
 </body>
 </html>
