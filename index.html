@@ -2,13 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>FayeNeel Hub</title>
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="./manifest.json">
   <meta name="theme-color" content="#0B132B">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="FayeNeel">
+  <link rel="apple-touch-icon" href="./icon-192.png">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -20,25 +22,9 @@
       theme: {
         extend: {
           colors: {
-            night: {
-              900: '#0B132B',
-              800: '#1C2541',
-              700: '#2A3A5E'
-            },
-            gold: {
-              100: '#FFF6D6',
-              300: '#FFDF7A',
-              400: '#FFD15C',
-              500: '#F5B041',
-              600: '#D4AC0D'
-            },
-            blush: {
-              100: '#FCE7F3',
-              200: '#FBCFE8',
-              300: '#F9A8D4',
-              400: '#F472B6',
-              500: '#EC4899'
-            },
+            night: { 900: '#0B132B', 800: '#1C2541', 700: '#2A3A5E' },
+            gold: { 100: '#FFF6D6', 300: '#FFDF7A', 400: '#FFD15C', 500: '#F5B041', 600: '#D4AC0D' },
+            blush: { 100: '#FCE7F3', 200: '#FBCFE8', 300: '#F9A8D4', 400: '#F472B6', 500: '#EC4899' },
             terracotta: '#D97A5B',
             roseclay: '#E0A99E',
             oak: '#5D4037'
@@ -65,17 +51,17 @@
               '70%': { transform: 'scale(1)' }
             },
             float: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-6px)' }
+              '0%, 100%': { transform: 'translate3d(0, 0px, 0)' },
+              '50%': { transform: 'translate3d(0, -6px, 0)' }
             },
             bounceGentle: {
-              '0%, 100%': { transform: 'translateY(0px)' },
-              '50%': { transform: 'translateY(-4px)' }
+              '0%, 100%': { transform: 'translate3d(0, 0px, 0)' },
+              '50%': { transform: 'translate3d(0, -4px, 0)' }
             },
             riseSmoke: {
-              '0%': { transform: 'translateY(0px) scale(0.9)', opacity: '0.45' },
-              '50%': { transform: 'translateY(-18px) scale(1.35)', opacity: '0.22' },
-              '100%': { transform: 'translateY(-38px) scale(1.85)', opacity: '0' }
+              '0%': { transform: 'translate3d(0, 0, 0) scale(0.9)', opacity: '0.45' },
+              '50%': { transform: 'translate3d(0, -18px, 0) scale(1.35)', opacity: '0.22' },
+              '100%': { transform: 'translate3d(0, -38px, 0) scale(1.85)', opacity: '0' }
             },
             twinkleFairy: {
               '0%': { opacity: '0.25', transform: 'scale(0.85)' },
@@ -93,10 +79,12 @@
   <style>
     * {
       -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
     }
 
     html {
       scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
     }
 
     body {
@@ -106,8 +94,8 @@
         radial-gradient(circle at 20% 35%, rgba(255, 209, 92, 0.14) 0%, transparent 50%),
         radial-gradient(circle at 85% 75%, rgba(249, 168, 212, 0.16) 0%, transparent 50%),
         radial-gradient(circle at 10% 85%, rgba(42, 58, 94, 0.45) 0%, transparent 50%);
-      background-attachment: fixed;
-      transition: background-image 0.6s ease;
+      overscroll-behavior-y: none;
+      touch-action: manipulation;
     }
 
     body.anniv-active {
@@ -153,17 +141,18 @@
     .twinkle-delay-3 { animation-delay: 1.8s; }
 
     .page-view {
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      will-change: opacity, transform;
     }
     .page-view.view-hidden {
       display: none;
       opacity: 0;
-      transform: translateY(12px);
+      transform: translate3d(0, 12px, 0);
     }
     .page-view.view-active {
       display: flex;
       opacity: 1;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
 
     #toast-notice {
@@ -172,26 +161,27 @@
     #toast-notice.toast-hidden {
       opacity: 0;
       pointer-events: none;
-      transform: translate(-50%, 16px);
+      transform: translate3d(-50%, 16px, 0);
     }
     #toast-notice.toast-visible {
       opacity: 1;
       pointer-events: auto;
-      transform: translate(-50%, 0);
+      transform: translate3d(-50%, 0, 0);
     }
 
     #installPopup {
-      transition: opacity 0.3s ease, transform 0.3s ease;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      will-change: opacity, transform;
     }
     #installPopup.popup-hidden {
       opacity: 0;
       pointer-events: none;
-      transform: translateY(14px);
+      transform: translate3d(0, 18px, 0);
     }
     #installPopup.popup-visible {
       opacity: 1;
       pointer-events: auto;
-      transform: translateY(0);
+      transform: translate3d(0, 0, 0);
     }
 
     .house-trigger:hover svg,
@@ -233,20 +223,10 @@
     }
 
     @keyframes fallConfetti {
-      0% {
-        transform: translate3d(0, -24px, 0) rotate(0deg);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.95;
-      }
-      88% {
-        opacity: 0.9;
-      }
-      100% {
-        transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(var(--spin, 360deg));
-        opacity: 0;
-      }
+      0% { transform: translate3d(0, -24px, 0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.95; }
+      88% { opacity: 0.9; }
+      100% { transform: translate3d(var(--drift, 40px), 105vh, 0) rotate(var(--spin, 360deg)); opacity: 0; }
     }
 
     @keyframes bannerShine {
@@ -259,15 +239,21 @@
       background-size: 220% 220%;
       animation: bannerShine 5s ease infinite;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float-slow, .animate-smoke, .animate-twinkle, .animate-sway, .animate-bounce-gentle, .animate-heartbeat {
+        animation: none !important;
+      }
+    }
   </style>
 </head>
 <body class="min-h-[100dvh] text-gold-100 font-sans flex flex-col justify-between overflow-x-hidden selection:bg-blush-400 selection:text-night-900 px-3 sm:px-6">
 
-  <!-- Celebration Particle Layer (surprise activation on every 30th day) -->
+  <!-- Celebration Particle Layer -->
   <div id="celebration-particles" aria-hidden="true"></div>
 
   <!-- Header Section -->
-  <header class="pt-6 pb-2 sm:pt-8 sm:pb-3 text-center relative z-10">
+  <header class="pt-5 pb-2 sm:pt-8 sm:pb-3 text-center relative z-10">
     <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-gold-300 drop-shadow-[0_2px_14px_rgba(244,114,182,0.4)] leading-tight">
       FayeNeel Hub
     </h1>
@@ -297,10 +283,10 @@
     <!-- VIEW 1: HOME VIEW -->
     <div id="home-view" class="page-view view-active relative w-full max-w-3xl flex-col items-center justify-center">
 
-      <section class="w-full flex flex-col items-center gap-2.5 mb-4 sm:mb-5 px-2 relative z-10" aria-label="Relationship Day Counter">
+      <section class="w-full flex flex-col items-center gap-2.5 mb-3 sm:mb-5 px-2 relative z-10" aria-label="Relationship Day Counter">
         <div id="counter-ring" class="p-[1.5px] rounded-full bg-gradient-to-r from-blush-400/70 via-gold-300/70 to-blush-400/70 shadow-[0_0_28px_rgba(244,114,182,0.28)] max-w-full transition-all duration-500">
-          <div class="bg-night-800/85 backdrop-blur-md rounded-full px-5 py-2.5 sm:px-7 sm:py-3 flex flex-col sm:flex-row items-center gap-1.5 sm:gap-4">
-            <div class="flex items-center gap-2.5">
+          <div class="bg-night-800/85 backdrop-blur-md rounded-full px-4 py-2 sm:px-7 sm:py-3 flex flex-col sm:flex-row items-center gap-1 sm:gap-4">
+            <div class="flex items-center gap-2">
               <span class="inline-block animate-heartbeat text-blush-400 text-lg leading-none" aria-hidden="true">♥</span>
               <div class="flex items-baseline gap-1.5">
                 <span id="days-count" class="font-serif text-2xl sm:text-3xl font-extrabold text-gold-300 tabular-nums leading-none">0</span>
@@ -319,15 +305,27 @@
           </div>
         </div>
 
-        <button
-          type="button"
-          onclick="showView('about-view')"
-          aria-label="Open About Us page"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-night-800/80 hover:bg-night-700/90 active:scale-95 backdrop-blur-md border border-blush-400/40 hover:border-gold-300/65 text-blush-200 hover:text-gold-100 text-xs font-semibold shadow-[0_4px_16px_rgba(244,114,182,0.16)] transition-all cursor-pointer"
-        >
-          <span class="text-gold-300 text-xs leading-none" aria-hidden="true">✦</span>
-          <span>About Us</span>
-        </button>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            onclick="showView('about-view')"
+            aria-label="Open About Us page"
+            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-night-800/80 hover:bg-night-700/90 active:scale-95 backdrop-blur-md border border-blush-400/40 hover:border-gold-300/65 text-blush-200 hover:text-gold-100 text-xs font-semibold shadow-[0_4px_16px_rgba(244,114,182,0.16)] transition-all cursor-pointer"
+          >
+            <span class="text-gold-300 text-xs leading-none" aria-hidden="true">✦</span>
+            <span>About Us</span>
+          </button>
+
+          <!-- Manual Install App Button (shown whenever app isn't installed yet) -->
+          <button
+            id="header-install-btn"
+            type="button"
+            class="hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-blush-500/85 to-gold-400/85 active:scale-95 text-night-900 text-xs font-bold shadow-[0_4px_16px_rgba(244,114,182,0.28)] transition-all cursor-pointer"
+          >
+            <span aria-hidden="true">⬇</span>
+            <span>Install App</span>
+          </button>
+        </div>
       </section>
 
       <!-- HOUSE + MAILBOX SVG SCENE -->
@@ -340,31 +338,26 @@
                 <stop offset="45%" stop-color="#FFE899" stop-opacity="0.18"/>
                 <stop offset="100%" stop-color="#0B132B" stop-opacity="0"/>
               </radialGradient>
-
               <linearGradient id="windowLightRay" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#FFDF7A" stop-opacity="0.75"/>
                 <stop offset="100%" stop-color="#F9A8D4" stop-opacity="0.06"/>
               </linearGradient>
-
               <linearGradient id="roofShade" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#4A2530"/>
                 <stop offset="50%" stop-color="#2C141E"/>
                 <stop offset="100%" stop-color="#14080D"/>
               </linearGradient>
-
               <linearGradient id="barandaNightWood" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stop-color="#4A2E16"/>
                 <stop offset="50%" stop-color="#654321"/>
                 <stop offset="100%" stop-color="#2C1A0C"/>
               </linearGradient>
-
               <filter id="bubbleGlow" x="-20%" y="-20%" width="140%" height="140%">
                 <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#F472B6" flood-opacity="0.3"/>
               </filter>
             </defs>
 
             <circle cx="375" cy="230" r="230" fill="url(#nightMoonGlow)" />
-
             <circle cx="95" cy="70" r="2.5" fill="#FCE7F3" class="svg-center animate-twinkle"/>
             <circle cx="145" cy="115" r="2" fill="#FFDF7A" class="svg-center animate-twinkle twinkle-delay-1"/>
             <circle cx="635" cy="80" r="2.5" fill="#F9A8D4" class="svg-center animate-twinkle twinkle-delay-2"/>
@@ -398,7 +391,6 @@
               <path d="M 375 45 L 615 210 L 605 215 L 375 55 Z" fill="#0B132B" opacity="0.45"/>
               <path d="M 145 205 L 375 58 L 605 205" fill="none" stroke="#F9A8D4" stroke-width="1.5" opacity="0.55"/>
 
-              <!-- Surprise 30-Day Anniversary Roof Bunting -->
               <g id="svg-anniv-bunting" style="display: none;">
                 <path d="M 162 194 Q 268 134 375 70 Q 482 134 588 194" fill="none" stroke="#FFDF7A" stroke-width="2" opacity="0.9"/>
                 <polygon points="188,176 200,192 206,166" fill="#F472B6"/>
@@ -570,7 +562,7 @@
           </button>
         </div>
 
-        <p class="text-center font-handwritten text-xl sm:text-2xl text-blush-200 mt-2.5 px-2">
+        <p class="text-center font-handwritten text-xl sm:text-2xl text-blush-200 mt-2 px-2">
           "Where warm hugs and sweet memories live"
         </p>
       </div>
@@ -606,12 +598,7 @@
       </div>
 
       <div class="w-full flex flex-col gap-4">
-        <a
-          href="#"
-          data-title="Neel's favourite things about Faye"
-          onclick="handleSectionLink(event, this)"
-          class="group relative w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-night-800/80 hover:bg-night-700/85 backdrop-blur-md border border-blush-400/35 hover:border-blush-300/70 shadow-[0_10px_30px_rgba(244,114,182,0.14)] hover:shadow-[0_12px_36px_rgba(244,114,182,0.28)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985] overflow-hidden"
-        >
+        <a href="#" data-title="Neel's favourite things about Faye" onclick="handleSectionLink(event, this)" class="group relative w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-night-800/80 hover:bg-night-700/85 backdrop-blur-md border border-blush-400/35 hover:border-blush-300/70 shadow-[0_10px_30px_rgba(244,114,182,0.14)] hover:shadow-[0_12px_36px_rgba(244,114,182,0.28)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985] overflow-hidden">
           <div class="absolute -right-8 -top-8 w-28 h-28 bg-blush-400/10 rounded-full blur-2xl pointer-events-none group-hover:bg-blush-400/20 transition-colors"></div>
           <div class="flex items-center gap-4 min-w-0 relative">
             <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-blush-400/15 border border-blush-300/30 flex items-center justify-center text-2xl sm:text-3xl shadow-inner group-hover:scale-105 transition-transform">
@@ -624,17 +611,10 @@
               </h3>
             </div>
           </div>
-          <span class="shrink-0 w-9 h-9 rounded-full bg-night-900/60 border border-blush-400/25 flex items-center justify-center text-blush-300 group-hover:text-gold-300 group-hover:border-gold-300/50 transition-all text-base" aria-hidden="true">
-            →
-          </span>
+          <span class="shrink-0 w-9 h-9 rounded-full bg-night-900/60 border border-blush-400/25 flex items-center justify-center text-blush-300 group-hover:text-gold-300 group-hover:border-gold-300/50 transition-all text-base" aria-hidden="true">→</span>
         </a>
 
-        <a
-          href="#"
-          data-title="Faye's Favourite things about Neel"
-          onclick="handleSectionLink(event, this)"
-          class="group relative w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-night-800/80 hover:bg-night-700/85 backdrop-blur-md border border-gold-400/35 hover:border-gold-300/70 shadow-[0_10px_30px_rgba(255,209,92,0.1)] hover:shadow-[0_12px_36px_rgba(255,209,92,0.22)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985] overflow-hidden"
-        >
+        <a href="#" data-title="Faye's Favourite things about Neel" onclick="handleSectionLink(event, this)" class="group relative w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-night-800/80 hover:bg-night-700/85 backdrop-blur-md border border-gold-400/35 hover:border-gold-300/70 shadow-[0_10px_30px_rgba(255,209,92,0.1)] hover:shadow-[0_12px_36px_rgba(255,209,92,0.22)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985] overflow-hidden">
           <div class="absolute -right-8 -top-8 w-28 h-28 bg-gold-400/10 rounded-full blur-2xl pointer-events-none group-hover:bg-gold-400/20 transition-colors"></div>
           <div class="flex items-center gap-4 min-w-0 relative">
             <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-gold-400/15 border border-gold-300/30 flex items-center justify-center text-2xl sm:text-3xl shadow-inner group-hover:scale-105 transition-transform">
@@ -647,17 +627,10 @@
               </h3>
             </div>
           </div>
-          <span class="shrink-0 w-9 h-9 rounded-full bg-night-900/60 border border-gold-400/25 flex items-center justify-center text-gold-300 group-hover:text-blush-200 group-hover:border-blush-300/50 transition-all text-base" aria-hidden="true">
-            →
-          </span>
+          <span class="shrink-0 w-9 h-9 rounded-full bg-night-900/60 border border-gold-400/25 flex items-center justify-center text-gold-300 group-hover:text-blush-200 group-hover:border-blush-300/50 transition-all text-base" aria-hidden="true">→</span>
         </a>
 
-        <a
-          href="#"
-          data-title="Quelore sec"
-          onclick="handleSectionLink(event, this)"
-          class="group relative w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-night-800/80 hover:bg-night-700/85 backdrop-blur-md border border-blush-300/35 hover:border-blush-300/70 shadow-[0_10px_30px_rgba(249,168,212,0.12)] hover:shadow-[0_12px_36px_rgba(249,168,212,0.24)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985] overflow-hidden"
-        >
+        <a href="#" data-title="Quelore sec" onclick="handleSectionLink(event, this)" class="group relative w-full flex items-center justify-between gap-4 p-5 sm:p-6 rounded-3xl bg-night-800/80 hover:bg-night-700/85 backdrop-blur-md border border-blush-300/35 hover:border-blush-300/70 shadow-[0_10px_30px_rgba(249,168,212,0.12)] hover:shadow-[0_12px_36px_rgba(249,168,212,0.24)] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.985] overflow-hidden">
           <div class="absolute -right-8 -top-8 w-28 h-28 bg-roseclay/15 rounded-full blur-2xl pointer-events-none group-hover:bg-roseclay/25 transition-colors"></div>
           <div class="flex items-center gap-4 min-w-0 relative">
             <div class="w-12 h-12 sm:w-14 sm:h-14 shrink-0 rounded-2xl bg-blush-300/15 border border-blush-200/30 flex items-center justify-center text-2xl sm:text-3xl shadow-inner group-hover:scale-105 transition-transform">
@@ -670,9 +643,7 @@
               </h3>
             </div>
           </div>
-          <span class="shrink-0 w-9 h-9 rounded-full bg-night-900/60 border border-blush-300/25 flex items-center justify-center text-blush-200 group-hover:text-gold-300 group-hover:border-gold-300/50 transition-all text-base" aria-hidden="true">
-            →
-          </span>
+          <span class="shrink-0 w-9 h-9 rounded-full bg-night-900/60 border border-blush-300/25 flex items-center justify-center text-blush-200 group-hover:text-gold-300 group-hover:border-gold-300/50 transition-all text-base" aria-hidden="true">→</span>
         </a>
       </div>
 
@@ -703,9 +674,7 @@
           <div class="absolute -top-12 -right-12 w-40 h-40 bg-blush-400/15 rounded-full blur-3xl pointer-events-none"></div>
           <div class="absolute -bottom-12 -left-12 w-40 h-40 bg-gold-300/10 rounded-full blur-3xl pointer-events-none"></div>
 
-          <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush-400/15 border border-blush-300/35 text-2xl mb-3 animate-heartbeat" aria-hidden="true">
-            ♥
-          </span>
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-blush-400/15 border border-blush-300/35 text-2xl mb-3 animate-heartbeat" aria-hidden="true">♥</span>
 
           <div class="text-[11px] uppercase tracking-[0.2em] text-blush-300 font-bold">Our Story</div>
           <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blush-200 via-gold-300 to-blush-300 mt-1">
@@ -725,18 +694,11 @@
           </div>
 
           <div class="mt-7 flex flex-col items-center gap-2">
-            <a
-              href="#"
-              data-title="About Us Page"
-              onclick="handleSectionLink(event, this)"
-              class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-blush-500/90 via-blush-400/90 to-gold-400/90 hover:brightness-110 active:scale-95 text-night-900 font-bold text-sm sm:text-base shadow-[0_8px_28px_rgba(244,114,182,0.35)] transition-all"
-            >
+            <a href="#" data-title="About Us Page" onclick="handleSectionLink(event, this)" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-blush-500/90 via-blush-400/90 to-gold-400/90 hover:brightness-110 active:scale-95 text-night-900 font-bold text-sm sm:text-base shadow-[0_8px_28px_rgba(244,114,182,0.35)] transition-all">
               <span>Visit Full About Us Page</span>
               <span aria-hidden="true">↗</span>
             </a>
-            <span class="text-[11px] text-blush-200/70">
-              External link ready for your future URL
-            </span>
+            <span class="text-[11px] text-blush-200/70">External link ready for your future URL</span>
           </div>
         </div>
       </div>
@@ -755,30 +717,11 @@
     <div class="w-full max-w-sm p-[1.5px] rounded-3xl bg-gradient-to-br from-gold-300 via-blush-400 to-gold-400 shadow-[0_18px_50px_rgba(0,0,0,0.6)]">
       <div class="bg-night-800 rounded-3xl p-6 text-center">
         <div id="mailbox-modal-icon" class="text-4xl mb-2">💌</div>
-        <h3 id="mailbox-modal-title" class="font-serif text-2xl font-bold text-gold-300">
-          something is waiting for you
-        </h3>
-        <p id="mailbox-modal-desc" class="font-handwritten text-xl text-blush-200 mt-1">
-          A little note was left by the gate.
-        </p>
-
+        <h3 id="mailbox-modal-title" class="font-serif text-2xl font-bold text-gold-300">something is waiting for you</h3>
+        <p id="mailbox-modal-desc" class="font-handwritten text-xl text-blush-200 mt-1">A little note was left by the gate.</p>
         <div class="mt-5 flex items-center justify-center gap-3">
-          <a
-            id="mailbox-open-link"
-            href=""
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-5 py-2.5 rounded-full bg-gradient-to-r from-blush-500 to-gold-400 text-night-900 font-bold text-sm hover:brightness-110 transition"
-          >
-            Open Mail ↗
-          </a>
-          <button
-            type="button"
-            onclick="closeMailboxModal()"
-            class="px-4 py-2.5 rounded-full bg-night-900 border border-blush-400/35 text-blush-200 text-sm font-semibold hover:text-gold-100 cursor-pointer"
-          >
-            Close
-          </button>
+          <a id="mailbox-open-link" href="" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-blush-500 to-gold-400 text-night-900 font-bold text-sm hover:brightness-110 transition">Open Mail ↗</a>
+          <button type="button" onclick="closeMailboxModal()" class="px-4 py-2.5 rounded-full bg-night-900 border border-blush-400/35 text-blush-200 text-sm font-semibold hover:text-gold-100 cursor-pointer">Close</button>
         </div>
       </div>
     </div>
@@ -800,11 +743,62 @@
     FayeNeel Hub &copy; 2026 • Made with love
   </footer>
 
+  <!-- Background Music Player -->
+  <audio id="bgm-audio" loop preload="none"></audio>
+
+  <button
+    id="bgm-toggle"
+    type="button"
+    onclick="toggleBackgroundMusic()"
+    aria-pressed="false"
+    aria-label="Toggle background music"
+    class="fixed bottom-5 left-4 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-night-800/90 hover:bg-night-700/95 backdrop-blur-md border border-blush-400/45 hover:border-gold-300/65 text-blush-200 hover:text-gold-100 text-xs font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all cursor-pointer"
+  >
+    <span id="bgm-icon" class="text-gold-300 text-sm leading-none" aria-hidden="true">♪</span>
+    <span id="bgm-label">Music: Off</span>
+  </button>
+
+  <!-- Theme-Matched Install App Popup -->
+  <div
+    id="installPopup"
+    role="dialog"
+    aria-labelledby="installTitle"
+    class="popup-hidden fixed bottom-20 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 z-50 sm:w-[320px] p-[1.5px] rounded-2xl bg-gradient-to-br from-gold-300/85 via-blush-400/85 to-gold-400/75 shadow-[0_14px_38px_rgba(0,0,0,0.65),0_0_24px_rgba(244,114,182,0.22)]"
+  >
+    <div class="bg-night-800/95 backdrop-blur-md rounded-2xl p-4 text-gold-100">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 shrink-0 rounded-xl bg-blush-400/15 border border-blush-300/35 flex items-center justify-center text-xl" aria-hidden="true">🏠</div>
+        <div class="min-w-0 flex-1">
+          <div id="installTitle" class="font-serif text-base font-bold text-gold-300 leading-tight">
+            Install FayeNeel Hub
+          </div>
+          <p id="installMsg" class="text-xs text-blush-200/85 mt-1 leading-relaxed">
+            Add our house to your home screen for fast, full-screen access.
+          </p>
+          <div class="mt-3.5 flex items-center justify-end gap-2">
+            <button
+              id="dismissBtn"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-night-900/85 border border-blush-400/30 text-blush-200 hover:text-gold-100 text-xs font-semibold transition-colors cursor-pointer"
+            >
+              Later
+            </button>
+            <button
+              id="installBtn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-blush-500 to-gold-400 text-night-900 text-xs font-bold shadow-[0_4px_16px_rgba(244,114,182,0.3)] hover:brightness-110 transition cursor-pointer"
+            >
+              Install
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // ================================================================
-    // MAILBOX LINK CONFIG (Index)
-    // Paste your URL here (e.g. 'https://example.com/letter').
-    // Leave empty ('') or '#' when there is no mail.
+    // MAILBOX LINK CONFIG
     // ================================================================
     const MAILBOX_LINK = '';
 
@@ -815,10 +809,8 @@
         (trigger && trigger.dataset.mailboxUrl && trigger.dataset.mailboxUrl.trim()) ||
         (typeof MAILBOX_LINK === 'string' && MAILBOX_LINK.trim()) ||
         '';
-
       if (!raw || raw === '#') return '';
-      if (/^https?:\/\//i.test(raw)) return raw;
-      return `https://${raw}`;
+      return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
     }
 
     function syncMailboxVisualState() {
@@ -827,11 +819,8 @@
       const dot = document.getElementById('mailbox-dot');
       const flag = document.getElementById('mailbox-flag');
       const tagText = document.getElementById('mailbox-tag-text');
-
       if (dot) dot.style.display = hasLink ? 'block' : 'none';
-      if (flag) {
-        flag.setAttribute('transform', hasLink ? 'translate(73, 66) rotate(-42)' : 'translate(73, 66) rotate(0)');
-      }
+      if (flag) flag.setAttribute('transform', hasLink ? 'translate(73, 66) rotate(-42)' : 'translate(73, 66) rotate(0)');
       if (tagText) tagText.textContent = hasLink ? 'new mail!' : 'mailbox';
     }
 
@@ -871,9 +860,7 @@
     }
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') {
-        closeMailboxModal();
-      }
+      if (event.key === 'Escape') closeMailboxModal();
     });
 
     function showView(viewId) {
@@ -901,11 +888,9 @@
       const toast = document.getElementById('toast-notice');
       const msgEl = document.getElementById('toast-message');
       if (!toast || !msgEl) return;
-
       msgEl.textContent = message;
       toast.classList.remove('toast-hidden');
       toast.classList.add('toast-visible');
-
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         toast.classList.remove('toast-visible');
@@ -938,39 +923,25 @@
 
     function getAnniversaryTier(n) {
       if (n % 12 === 0) {
-        return {
-          tierClass: 'anniv-tier-yearly',
-          glyphs: ['👑', '✨', '💖', '🌟', '🥂'],
-          subtitle: `One full year of 30-day chapters (${n * 30} days)`
-        };
+        return { tierClass: 'anniv-tier-yearly', glyphs: ['👑', '✨', '💖', '🌟', '🥂'], subtitle: `One full year of 30-day chapters (${n * 30} days)` };
       }
       if (n % 6 === 0) {
-        return {
-          tierClass: 'anniv-tier-halfyear',
-          glyphs: ['🌹', '✨', '💝', '🕯️', '🎉'],
-          subtitle: `Half-year milestone — ${n * 30} days of us`
-        };
+        return { tierClass: 'anniv-tier-halfyear', glyphs: ['🌹', '✨', '💝', '🕯️', '🎉'], subtitle: `Half-year milestone — ${n * 30} days of us` };
       }
-      return {
-        tierClass: 'anniv-tier-standard',
-        glyphs: ['🌸', '✨', '💕', '🎀', '🎊'],
-        subtitle: `Celebrating ${n * 30} days of Faye & Neel`
-      };
+      return { tierClass: 'anniv-tier-standard', glyphs: ['🌸', '✨', '💕', '🎀', '🎊'], subtitle: `Celebrating ${n * 30} days of Faye & Neel` };
     }
 
     function renderCelebrationParticles(glyphs) {
       const container = document.getElementById('celebration-particles');
       if (!container) return;
-
-      const count = 26;
+      const count = 22;
       const fragment = document.createDocumentFragment();
       container.innerHTML = '';
-
       for (let i = 0; i < count; i++) {
         const piece = document.createElement('span');
         piece.className = 'celebration-piece';
         piece.textContent = glyphs[i % glyphs.length];
-        piece.style.left = `${(i * 3.9 + (i % 3) * 1.4) % 98}%`;
+        piece.style.left = `${(i * 4.5 + (i % 3) * 1.4) % 98}%`;
         piece.style.fontSize = `${13 + (i % 4) * 4}px`;
         piece.style.setProperty('--dur', `${5.8 + (i % 5) * 1.3}s`);
         piece.style.setProperty('--delay', `${(i % 7) * -0.9}s`);
@@ -978,7 +949,6 @@
         piece.style.setProperty('--spin', `${(i % 2 === 0 ? 1 : -1) * (220 + (i % 3) * 180)}deg`);
         fragment.appendChild(piece);
       }
-
       container.appendChild(fragment);
     }
 
@@ -998,9 +968,7 @@
         body.classList.remove('anniv-active');
         if (banner) banner.classList.add('hidden');
         if (bunting) bunting.style.display = 'none';
-        if (counterRing) {
-          counterRing.className = 'p-[1.5px] rounded-full bg-gradient-to-r from-blush-400/70 via-gold-300/70 to-blush-400/70 shadow-[0_0_28px_rgba(244,114,182,0.28)] max-w-full transition-all duration-500';
-        }
+        if (counterRing) counterRing.className = 'p-[1.5px] rounded-full bg-gradient-to-r from-blush-400/70 via-gold-300/70 to-blush-400/70 shadow-[0_0_28px_rgba(244,114,182,0.28)] max-w-full transition-all duration-500';
         if (bubbleLine1) bubbleLine1.textContent = 'Welcome to FayeNeel Hub';
         if (bubbleLine2) bubbleLine2.textContent = "♥ glad you're here";
         activeDecoratedAnniversary = null;
@@ -1009,16 +977,12 @@
 
       const config = getAnniversaryTier(anniversaryNumber);
       const ordinal = getOrdinal(anniversaryNumber);
-
       body.classList.add('anniv-active', config.tierClass);
       if (banner) banner.classList.remove('hidden');
       if (badge) badge.textContent = `🎉 ${ordinal} 30-Day Anniversary`;
       if (subtitle) subtitle.textContent = config.subtitle;
       if (bunting) bunting.style.display = 'block';
-
-      if (counterRing) {
-        counterRing.className = 'p-[2px] rounded-full bg-gradient-to-r from-gold-300 via-blush-400 to-gold-300 anniv-border shadow-[0_0_38px_rgba(255,209,92,0.45)] max-w-full transition-all duration-500';
-      }
+      if (counterRing) counterRing.className = 'p-[2px] rounded-full bg-gradient-to-r from-gold-300 via-blush-400 to-gold-300 anniv-border shadow-[0_0_38px_rgba(255,209,92,0.45)] max-w-full transition-all duration-500';
       if (bubbleLine1) bubbleLine1.textContent = `Happy ${ordinal} 30-Day Anniversary!`;
       if (bubbleLine2) bubbleLine2.textContent = `♥ ${anniversaryNumber * 30} cozy days together`;
 
@@ -1032,10 +996,7 @@
       const now = new Date();
       let diffMs = now - startDate;
       const isFuture = diffMs < 0;
-
-      if (isFuture) {
-        diffMs = Math.abs(diffMs);
-      }
+      if (isFuture) diffMs = Math.abs(diffMs);
 
       const totalSeconds = Math.floor(diffMs / 1000);
       const days = Math.floor(totalSeconds / 86400);
@@ -1064,28 +1025,13 @@
     syncMailboxVisualState();
     updateRelationshipCounter();
     setInterval(updateRelationshipCounter, 1000);
-  </script>
 
-  <!-- Background Music Player (Whole Page) -->
-  <audio id="bgm-audio" loop preload="none"></audio>
-
-  <button
-    id="bgm-toggle"
-    type="button"
-    onclick="toggleBackgroundMusic()"
-    aria-pressed="false"
-    aria-label="Toggle background music"
-    class="fixed bottom-6 left-4 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-night-800/90 hover:bg-night-700/95 backdrop-blur-md border border-blush-400/45 hover:border-gold-300/65 text-blush-200 hover:text-gold-100 text-xs font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all cursor-pointer"
-  >
-    <span id="bgm-icon" class="text-gold-300 text-sm leading-none" aria-hidden="true">♪</span>
-    <span id="bgm-label">Music: Off</span>
-  </button>
-
-  <script>
+    // ================================================================
+    // BACKGROUND MUSIC
+    // ================================================================
     (function () {
       const BGM_SRC = '';
       const STORAGE_KEY = 'fayeneel_bgm_enabled';
-
       const audioEl = document.getElementById('bgm-audio');
       const btnEl = document.getElementById('bgm-toggle');
       const iconEl = document.getElementById('bgm-icon');
@@ -1105,25 +1051,16 @@
       ];
 
       function readSavedPref() {
-        try {
-          return localStorage.getItem(STORAGE_KEY) === '1';
-        } catch (_) {
-          return false;
-        }
+        try { return localStorage.getItem(STORAGE_KEY) === '1'; } catch (_) { return false; }
       }
-
       function writeSavedPref(val) {
-        try {
-          localStorage.setItem(STORAGE_KEY, val ? '1' : '0');
-        } catch (_) {}
+        try { localStorage.setItem(STORAGE_KEY, val ? '1' : '0'); } catch (_) {}
       }
 
       function syncButton() {
         if (!btnEl || !iconEl || !labelEl) return;
         btnEl.setAttribute('aria-pressed', String(isPlaying));
-        iconEl.className = isPlaying
-          ? 'text-gold-300 text-sm leading-none animate-pulse'
-          : 'text-blush-300 text-sm leading-none';
+        iconEl.className = isPlaying ? 'text-gold-300 text-sm leading-none animate-pulse' : 'text-blush-300 text-sm leading-none';
         labelEl.textContent = isPlaying ? 'Music: On' : 'Music: Off';
       }
 
@@ -1132,21 +1069,16 @@
         const chord = progression[Math.floor(stepIndex / 4) % progression.length];
         const freq = chord[stepIndex % chord.length];
         stepIndex += 1;
-
         const now = audioCtx.currentTime;
         const osc = audioCtx.createOscillator();
         const noteGain = audioCtx.createGain();
-
         osc.type = 'sine';
         osc.frequency.setValueAtTime(freq, now);
-
         noteGain.gain.setValueAtTime(0.0001, now);
         noteGain.gain.exponentialRampToValueAtTime(0.06, now + 0.35);
         noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
-
         osc.connect(noteGain);
         noteGain.connect(masterGain);
-
         osc.start(now);
         osc.stop(now + 2.5);
       }
@@ -1154,16 +1086,13 @@
       function startSynth() {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return;
-
         if (!audioCtx) {
           audioCtx = new AudioContextClass();
           masterGain = audioCtx.createGain();
           masterGain.gain.value = 0.45;
           masterGain.connect(audioCtx.destination);
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
-        }
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
         clearInterval(loopTimer);
         playSynthStep();
         loopTimer = setInterval(playSynthStep, 950);
@@ -1178,10 +1107,7 @@
         const cleanSrc = BGM_SRC.trim();
         if (cleanSrc && audioEl) {
           try {
-            if (audioEl.src !== cleanSrc) {
-              audioEl.src = cleanSrc;
-              audioEl.volume = 0.45;
-            }
+            if (audioEl.src !== cleanSrc) { audioEl.src = cleanSrc; audioEl.volume = 0.45; }
             await audioEl.play();
             isPlaying = true;
             writeSavedPref(true);
@@ -1197,9 +1123,7 @@
 
       function stopMusic() {
         isPlaying = false;
-        if (audioEl && !audioEl.paused) {
-          audioEl.pause();
-        }
+        if (audioEl && !audioEl.paused) audioEl.pause();
         stopSynth();
         writeSavedPref(false);
         syncButton();
@@ -1208,10 +1132,10 @@
       window.toggleBackgroundMusic = function () {
         if (isPlaying) {
           stopMusic();
-          if (typeof showToast === 'function') showToast('Background music paused');
+          showToast('Background music paused');
         } else {
           startMusic();
-          if (typeof showToast === 'function') showToast('Background music playing ♪');
+          showToast('Background music playing ♪');
         }
       };
 
@@ -1224,62 +1148,25 @@
         document.addEventListener('pointerdown', unlockOnce, { once: true });
         document.addEventListener('keydown', unlockOnce, { once: true });
       }
-
       syncButton();
     })();
-  </script>
 
-  <!-- Theme-Matched Install App Popup -->
-  <div
-    id="installPopup"
-    role="dialog"
-    aria-labelledby="installTitle"
-    class="popup-hidden fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-50 max-w-[310px] w-[calc(100vw-2rem)] p-[1.5px] rounded-2xl bg-gradient-to-br from-gold-300/80 via-blush-400/80 to-gold-400/70 shadow-[0_14px_38px_rgba(0,0,0,0.6),0_0_24px_rgba(244,114,182,0.22)]"
-  >
-    <div class="bg-night-800/95 backdrop-blur-md rounded-2xl p-4 text-gold-100">
-      <div class="flex items-start gap-3">
-        <div class="w-10 h-10 shrink-0 rounded-xl bg-blush-400/15 border border-blush-300/35 flex items-center justify-center text-xl" aria-hidden="true">
-          🏠
-        </div>
-        <div class="min-w-0 flex-1">
-          <div id="installTitle" class="font-serif text-base font-bold text-gold-300 leading-tight">
-            Install FayeNeel Hub
-          </div>
-          <p id="installMsg" class="text-xs text-blush-200/85 mt-1 leading-relaxed">
-            Keep our little house on your home screen for quick, cozy access.
-          </p>
-          <div class="mt-3.5 flex items-center justify-end gap-2">
-            <button
-              id="dismissBtn"
-              type="button"
-              class="px-3 py-1.5 rounded-xl bg-night-900/85 border border-blush-400/30 text-blush-200 hover:text-gold-100 text-xs font-semibold transition-colors cursor-pointer"
-            >
-              Later
-            </button>
-            <button
-              id="installBtn"
-              type="button"
-              class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-blush-500 to-gold-400 text-night-900 text-xs font-bold shadow-[0_4px_16px_rgba(244,114,182,0.3)] hover:brightness-110 transition cursor-pointer"
-            >
-              Install
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
+    // ================================================================
+    // CLEAR & RELIABLE PWA INSTALL HANDLER
+    // ================================================================
     (function () {
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+            console.warn('SW registration failed:', err);
+          });
         });
       }
 
       let deferredPrompt = null;
       const popup = document.getElementById('installPopup');
       const installBtn = document.getElementById('installBtn');
+      const headerInstallBtn = document.getElementById('header-install-btn');
       const dismissBtn = document.getElementById('dismissBtn');
       const installMsg = document.getElementById('installMsg');
 
@@ -1287,21 +1174,9 @@
 
       const isStandalone =
         window.matchMedia('(display-mode: standalone)').matches ||
-        Boolean(window.navigator.standalone);
+        window.navigator.standalone === true;
 
-      function wasDismissed() {
-        try {
-          return sessionStorage.getItem('fayeneel_install_dismissed') === '1';
-        } catch (_) {
-          return false;
-        }
-      }
-
-      function markDismissed() {
-        try {
-          sessionStorage.setItem('fayeneel_install_dismissed', '1');
-        } catch (_) {}
-      }
+      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
 
       function showPopup() {
         popup.classList.remove('popup-hidden');
@@ -1313,39 +1188,70 @@
         popup.classList.add('popup-hidden');
       }
 
+      async function triggerInstall() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try {
+            const choice = await deferredPrompt.userChoice;
+            if (choice.outcome === 'accepted') {
+              hidePopup();
+              headerInstallBtn?.classList.add('hidden');
+            }
+          } finally {
+            deferredPrompt = null;
+          }
+          return;
+        }
+
+        if (isIOS) {
+          installMsg.innerHTML = 'Tap the <strong>Share</strong> icon in Safari, then choose <strong>Add to Home Screen</strong>.';
+          installBtn.classList.add('hidden');
+          showPopup();
+          return;
+        }
+
+        installMsg.innerHTML = 'Open your browser menu (<strong>⋮</strong>) and tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.';
+        installBtn.classList.add('hidden');
+        showPopup();
+      }
+
+      // 1. Browser fires native install prompt (Chrome / Edge / Android)
       window.addEventListener('beforeinstallprompt', (e) => {
         e.preventDefault();
-        if (isStandalone || wasDismissed()) return;
+        if (isStandalone) return;
         deferredPrompt = e;
-        showPopup();
-      });
-
-      window.addEventListener('appinstalled', () => {
-        deferredPrompt = null;
-        hidePopup();
-      });
-
-      installBtn.addEventListener('click', async () => {
-        if (!deferredPrompt) return;
-        deferredPrompt.prompt();
-        try {
-          await deferredPrompt.userChoice;
-        } finally {
-          deferredPrompt = null;
-          hidePopup();
+        installBtn.classList.remove('hidden');
+        installMsg.textContent = 'Add our house to your home screen for fast, full-screen access.';
+        headerInstallBtn?.classList.remove('hidden');
+        if (!sessionStorage.getItem('fayeneel_install_dismissed')) {
+          showPopup();
         }
       });
 
-      dismissBtn.addEventListener('click', () => {
+      // 2. Hide once installed
+      window.addEventListener('appinstalled', () => {
+        deferredPrompt = null;
         hidePopup();
-        markDismissed();
+        headerInstallBtn?.classList.add('hidden');
+        showToast('FayeNeel Hub installed ♥');
       });
 
-      const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
-      if (isIOS && !isStandalone && !wasDismissed()) {
-        installMsg.innerHTML = 'Tap <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>.';
-        installBtn.classList.add('hidden');
-        showPopup();
+      installBtn.addEventListener('click', triggerInstall);
+      headerInstallBtn?.addEventListener('click', triggerInstall);
+
+      dismissBtn.addEventListener('click', () => {
+        hidePopup();
+        try { sessionStorage.setItem('fayeneel_install_dismissed', '1'); } catch (_) {}
+      });
+
+      // 3. Fallback: if not installed yet, show the compact header button + iOS popup
+      if (!isStandalone) {
+        headerInstallBtn?.classList.remove('hidden');
+        if (isIOS && !sessionStorage.getItem('fayeneel_install_dismissed')) {
+          installMsg.innerHTML = 'Tap the <strong>Share</strong> icon in Safari, then choose <strong>Add to Home Screen</strong>.';
+          installBtn.classList.add('hidden');
+          showPopup();
+        }
       }
     })();
   </script>
