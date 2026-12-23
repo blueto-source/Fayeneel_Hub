@@ -744,7 +744,7 @@
   </footer>
 
   <!-- Background Music Player -->
-  <audio id="bgm-audio" loop preload="none"></audio>
+  <audio id="bgm-audio" loop playsinline preload="auto"></audio>
 
   <button
     id="bgm-toggle"
@@ -1107,13 +1107,23 @@
         const cleanSrc = BGM_SRC.trim();
         if (cleanSrc && audioEl) {
           try {
-            if (audioEl.src !== cleanSrc) { audioEl.src = cleanSrc; audioEl.volume = 0.45; }
+            if (audioEl.getAttribute('src') !== cleanSrc) {
+              audioEl.src = cleanSrc;
+              audioEl.load();
+            }
+            audioEl.volume = 0.45;
             await audioEl.play();
+            stopSynth();
             isPlaying = true;
             writeSavedPref(true);
             syncButton();
             return;
-          } catch (_) {}
+          } catch (err) {
+            console.warn('bgm.mp3 failed, falling back to synth:', err);
+            if (typeof showToast === 'function') {
+              showToast('MP3 not loaded — using synth ♪');
+            }
+          }
         }
         isPlaying = true;
         startSynth();
