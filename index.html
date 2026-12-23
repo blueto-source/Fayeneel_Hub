@@ -743,8 +743,8 @@
     FayeNeel Hub &copy; 2026 • Made with love
   </footer>
 
-  <!-- Background Music Player -->
-  <audio id="bgm-audio" loop playsinline preload="auto"></audio>
+  <!-- Background Music Player (MP3 Only — No Synth Fallback) -->
+  <audio id="bgm-audio" src="./bgm.mp3" loop playsinline preload="auto"></audio>
 
   <button
     id="bgm-toggle"
@@ -754,7 +754,7 @@
     aria-label="Toggle background music"
     class="fixed bottom-5 left-4 z-40 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-night-800/90 hover:bg-night-700/95 backdrop-blur-md border border-blush-400/45 hover:border-gold-300/65 text-blush-200 hover:text-gold-100 text-xs font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.4)] transition-all cursor-pointer"
   >
-    <span id="bgm-icon" class="text-gold-300 text-sm leading-none" aria-hidden="true">♪</span>
+    <span id="bgm-icon" class="text-blush-300 text-sm leading-none" aria-hidden="true">♪</span>
     <span id="bgm-label">Music: Off</span>
   </button>
 
@@ -1027,7 +1027,7 @@
     setInterval(updateRelationshipCounter, 1000);
 
     // ================================================================
-    // BACKGROUND MUSIC
+    // BACKGROUND MUSIC (MP3 ONLY — NO SYNTH FALLBACK)
     // ================================================================
     (function () {
       const BGM_SRC = './bgm.mp3';
@@ -1038,17 +1038,6 @@
       const labelEl = document.getElementById('bgm-label');
 
       let isPlaying = false;
-      let audioCtx = null;
-      let masterGain = null;
-      let loopTimer = null;
-      let stepIndex = 0;
-
-      const progression = [
-        [174.61, 220.00, 261.63, 329.63],
-        [164.81, 196.00, 246.94, 392.00],
-        [146.83, 174.61, 220.00, 261.63],
-        [130.81, 196.00, 246.94, 329.63]
-      ];
 
       function readSavedPref() {
         try { return localStorage.getItem(STORAGE_KEY) === '1'; } catch (_) { return false; }
@@ -1060,96 +1049,54 @@
       function syncButton() {
         if (!btnEl || !iconEl || !labelEl) return;
         btnEl.setAttribute('aria-pressed', String(isPlaying));
-        iconEl.className = isPlaying ? 'text-gold-300 text-sm leading-none animate-pulse' : 'text-blush-300 text-sm leading-none';
+        iconEl.className = isPlaying
+          ? 'text-gold-300 text-sm leading-none animate-pulse'
+          : 'text-blush-300 text-sm leading-none';
         labelEl.textContent = isPlaying ? 'Music: On' : 'Music: Off';
       }
 
-      function playSynthStep() {
-        if (!isPlaying || !audioCtx || !masterGain) return;
-        const chord = progression[Math.floor(stepIndex / 4) % progression.length];
-        const freq = chord[stepIndex % chord.length];
-        stepIndex += 1;
-        const now = audioCtx.currentTime;
-        const osc = audioCtx.createOscillator();
-        const noteGain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, now);
-        noteGain.gain.setValueAtTime(0.0001, now);
-        noteGain.gain.exponentialRampToValueAtTime(0.06, now + 0.35);
-        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
-        osc.connect(noteGain);
-        noteGain.connect(masterGain);
-        osc.start(now);
-        osc.stop(now + 2.5);
-      }
-
-      function startSynth() {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextClass) return;
-        if (!audioCtx) {
-          audioCtx = new AudioContextClass();
-          masterGain = audioCtx.createGain();
-          masterGain.gain.value = 0.45;
-          masterGain.connect(audioCtx.destination);
-        }
-        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-        clearInterval(loopTimer);
-        playSynthStep();
-        loopTimer = setInterval(playSynthStep, 950);
-      }
-
-      function stopSynth() {
-        clearInterval(loopTimer);
-        loopTimer = null;
-      }
-
-     async function startMusic() {
-        const cleanSrc = BGM_SRC.trim();
-        if (!cleanSrc || !audioEl) return;
-
+      async function startMusic() {
+        if (!audioEl) return;
         try {
-          if (audioEl.getAttribute('src') !== cleanSrc) {
-            audioEl.src = cleanSrc;
+          if (audioEl.getAttribute('src') !== BGM_SRC) {
+            audioEl.src = BGM_SRC;
             audioEl.load();
           }
           audioEl.volume = 0.45;
           await audioEl.play();
-          stopSynth();
           isPlaying = true;
           writeSavedPref(true);
           syncButton();
+          showToast('Background music playing ♪');
         } catch (err) {
-          stopSynth();
           isPlaying = false;
           writeSavedPref(false);
           syncButton();
-          console.warn('bgm.mp3 failed:', err);
-          if (typeof showToast === 'function') {
-            showToast('Could not load bgm.mp3');
-          }
+          console.warn('bgm.mp3 failed to play:', err);
+          showToast('Could not load bgm.mp3');
         }
-      }
-        isPlaying = true;
-        startSynth();
-        writeSavedPref(true);
-        syncButton();
       }
 
       function stopMusic() {
         isPlaying = false;
         if (audioEl && !audioEl.paused) audioEl.pause();
-        stopSynth();
         writeSavedPref(false);
         syncButton();
+        showToast('Background music paused');
+      }
+
+      if (audioEl) {
+        audioEl.addEventListener('error', () => {
+          isPlaying = false;
+          syncButton();
+        });
       }
 
       window.toggleBackgroundMusic = function () {
         if (isPlaying) {
           stopMusic();
-          showToast('Background music paused');
         } else {
           startMusic();
-          showToast('Background music playing ♪');
         }
       };
 
