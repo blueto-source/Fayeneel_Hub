@@ -1103,28 +1103,32 @@
         loopTimer = null;
       }
 
-      async function startMusic() {
+     async function startMusic() {
         const cleanSrc = BGM_SRC.trim();
-        if (cleanSrc && audioEl) {
-          try {
-            if (audioEl.getAttribute('src') !== cleanSrc) {
-              audioEl.src = cleanSrc;
-              audioEl.load();
-            }
-            audioEl.volume = 0.45;
-            await audioEl.play();
-            stopSynth();
-            isPlaying = true;
-            writeSavedPref(true);
-            syncButton();
-            return;
-          } catch (err) {
-            console.warn('bgm.mp3 failed, falling back to synth:', err);
-            if (typeof showToast === 'function') {
-              showToast('MP3 not loaded — using synth ♪');
-            }
+        if (!cleanSrc || !audioEl) return;
+
+        try {
+          if (audioEl.getAttribute('src') !== cleanSrc) {
+            audioEl.src = cleanSrc;
+            audioEl.load();
+          }
+          audioEl.volume = 0.45;
+          await audioEl.play();
+          stopSynth();
+          isPlaying = true;
+          writeSavedPref(true);
+          syncButton();
+        } catch (err) {
+          stopSynth();
+          isPlaying = false;
+          writeSavedPref(false);
+          syncButton();
+          console.warn('bgm.mp3 failed:', err);
+          if (typeof showToast === 'function') {
+            showToast('Could not load bgm.mp3');
           }
         }
+      }
         isPlaying = true;
         startSynth();
         writeSavedPref(true);
